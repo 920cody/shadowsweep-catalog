@@ -3,146 +3,16 @@
   "published": "",
   "notes": "Edit this file and commit. The Publish workflow validates, versions, signs and publishes it automatically.",
   "signatures": [
-    {
-      "id": "codebuddy-ai-coding-assistant-with-multi",
-      "name": "Codebuddy — AI Coding Assistant with Multi-File Diffs",
-      "vendor": "Codebuddy AI Inc.",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Reads the code in your open projects, including file contents and the changes it proposes, and sends that code to its AI model to plan and make edits.",
-      "pattern": "^CodebuddyAI\\.codebuddy\\-ai$|(?<!\\w)Codebuddy\\ —\\ AI\\ Coding\\ Assistant\\ with\\ Multi\\-File\\ Diffs(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Codebuddy — AI Coding Assistant with Multi-File Diffs"
-      ]
-    },
-    {
-      "id": "kombai-your-ai-design-engineer",
-      "name": "Kombai - Your AI design engineer",
-      "vendor": "Kombai",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "It can read the frontend project code and design files open in your editor and send them to an AI model to generate code.",
-      "pattern": "^Kombai\\.kombai$|(?<!\\w)Kombai\\ \\-\\ Your\\ AI\\ design\\ engineer(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Kombai - Your AI design engineer"
-      ]
-    },
-    {
-      "id": "refact-open-source-ai-agent-code-generat",
-      "name": "Refact – Open-Source AI Agent, Code Generator & Chat for JavaScript, Python, Typ",
-      "vendor": "smallcloud",
-      "toolType": "AI agent",
-      "risk": "Medium",
-      "dataExposure": "It can read the codebases open in your editor, send that code to an AI model, and act on it through connected developer tools.",
-      "pattern": "^smallcloud\\.codify$|(?<!\\w)Refact\\ –\\ Open\\-Source\\ AI\\ Agent,\\ Code\\ Generator\\ \\&\\ Chat\\ for\\ JavaScript,\\ Python,\\ TypeScript,\\ Java,\\ PHP,\\ Go,\\ and\\ more\\.(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Refact – Open-Source AI Agent, Code Generator & Chat for JavaScript, Python, TypeScript, Java, PHP, Go, and more."
-      ]
-    },
-    {
-      "id": "mplab-ai-coding-assistant",
-      "name": "MPLAB AI Coding Assistant",
-      "vendor": "Microchip Technology",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "It can read the code in your open projects and send it to an AI model to suggest code for Microchip products.",
-      "pattern": "^Microchip\\.mplab\\-ai\\-coding\\-assistant$|(?<!\\w)MPLAB\\ AI\\ Coding\\ Assistant(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "MPLAB AI Coding Assistant"
-      ]
-    },
-    {
-      "id": "multi-nightly-frontier-ai-coding-agent",
-      "name": "Multi (Nightly) – Frontier AI Coding Agent",
-      "vendor": "multi",
-      "toolType": "AI agent",
-      "risk": "Medium",
-      "dataExposure": "It can read the code in your open projects and send it to an AI model while carrying out coding tasks.",
-      "pattern": "^Multi\\.multi\\-nightly$|(?<!\\w)Multi\\ \\(Nightly\\)\\ –\\ Frontier\\ AI\\ Coding\\ Agent(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Multi (Nightly) – Frontier AI Coding Agent"
-      ]
-    },
-    {
-      "id": "koda",
-      "name": "Koda",
-      "vendor": "Koda",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "It can read the code in your open projects and send it to an AI model to assist with development tasks.",
-      "pattern": "^Koda\\.koda$|(?<!\\w)Koda(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Koda"
-      ]
-    },
-    {
-      "id": "shipping-details-search",
-      "name": "Shipping Details & Search",
-      "vendor": "Shipping Details",
-      "toolType": "AI chat assistant",
-      "risk": "Medium",
-      "dataExposure": "Can see the messages you type into its AI chatbot and the tracking numbers and shipment details you enter.",
-      "pattern": "(?<!\\w)Shipping\\ Details\\ \\&\\ Search(?!\\w)|^addon@shippingdetails\\.com$",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Shipping Details & Search"
-      ]
-    },
-    {
-      "id": "translator-web-hover-voice-pdf-ai",
-      "name": "Translator — Web, Hover, Voice, PDF & AI",
-      "vendor": "Translator",
-      "toolType": "AI writing assistant",
-      "risk": "High",
-      "dataExposure": "Can read every website you visit, and the text it translates or processes with its AI features may be sent to an AI model.",
-      "pattern": "(?<!\\w)Translator\\ —\\ Web,\\ Hover,\\ Voice,\\ PDF\\ \\&\\ AI(?!\\w)|^\\{0dc8db0b\\-9e11\\-40dd\\-bcb8\\-209a8b7ac42f\\}$",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Translator — Web, Hover, Voice, PDF & AI"
-      ]
-    },
-    {
-      "id": "tool",
-      "name": "划词翻译",
-      "vendor": "划词翻译",
-      "toolType": "AI writing assistant",
-      "risk": "High",
-      "dataExposure": "Can read every website you visit and the text you select, screenshot, or translate, which can be sent to AI services such as ChatGPT.",
-      "pattern": "(?<!\\w)划词翻译(?!\\w)|^\\{0982b844\\-4f35\\-48b7\\-9811\\-6832d916f21c\\}$",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "划词翻译"
-      ]
-    },
-    {
-      "id": "photo-editor-search",
-      "name": "Photo Editor & Search",
-      "vendor": "Photo Editor & Search",
-      "toolType": "AI image & video generator",
-      "risk": "Medium",
-      "dataExposure": "Can see the photos you upload for editing and the prompts you type for AI image generation.",
-      "pattern": "(?<!\\w)Photo\\ Editor\\ \\&\\ Search(?!\\w)|^addon@photoeditor\\.net$",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Photo Editor & Search"
-      ]
-    },
+    {"id":"codebuddy-ai-coding-assistant-with-multi","name":"Codebuddy — AI Coding Assistant with Multi-File Diffs","vendor":"Codebuddy AI Inc.","toolType":"AI coding assistant","risk":"Medium","dataExposure":"Reads the code in your open projects, including file contents and the changes it proposes, and sends that code to its AI model to plan and make edits.","pattern":"^CodebuddyAI\\.codebuddy\\-ai$|(?\u003c!\\w)Codebuddy\\ —\\ AI\\ Coding\\ Assistant\\ with\\ Multi\\-File\\ Diffs(?!\\w)","exclude":null,"domains":[],"examples":["Codebuddy — AI Coding Assistant with Multi-File Diffs"]},
+    {"id":"kombai-your-ai-design-engineer","name":"Kombai - Your AI design engineer","vendor":"Kombai","toolType":"AI coding assistant","risk":"Medium","dataExposure":"It can read the frontend project code and design files open in your editor and send them to an AI model to generate code.","pattern":"^Kombai\\.kombai$|(?\u003c!\\w)Kombai\\ \\-\\ Your\\ AI\\ design\\ engineer(?!\\w)","exclude":null,"domains":[],"examples":["Kombai - Your AI design engineer"]},
+    {"id":"refact-open-source-ai-agent-code-generat","name":"Refact – Open-Source AI Agent, Code Generator \u0026 Chat for JavaScript, Python, Typ","vendor":"smallcloud","toolType":"AI agent","risk":"Medium","dataExposure":"It can read the codebases open in your editor, send that code to an AI model, and act on it through connected developer tools.","pattern":"^smallcloud\\.codify$|(?\u003c!\\w)Refact\\ –\\ Open\\-Source\\ AI\\ Agent,\\ Code\\ Generator\\ \\\u0026\\ Chat\\ for\\ JavaScript,\\ Python,\\ TypeScript,\\ Java,\\ PHP,\\ Go,\\ and\\ more\\.(?!\\w)","exclude":null,"domains":[],"examples":["Refact – Open-Source AI Agent, Code Generator \u0026 Chat for JavaScript, Python, TypeScript, Java, PHP, Go, and more."]},
+    {"id":"mplab-ai-coding-assistant","name":"MPLAB AI Coding Assistant","vendor":"Microchip Technology","toolType":"AI coding assistant","risk":"Medium","dataExposure":"It can read the code in your open projects and send it to an AI model to suggest code for Microchip products.","pattern":"^Microchip\\.mplab\\-ai\\-coding\\-assistant$|(?\u003c!\\w)MPLAB\\ AI\\ Coding\\ Assistant(?!\\w)","exclude":null,"domains":[],"examples":["MPLAB AI Coding Assistant"]},
+    {"id":"multi-nightly-frontier-ai-coding-agent","name":"Multi (Nightly) – Frontier AI Coding Agent","vendor":"multi","toolType":"AI agent","risk":"Medium","dataExposure":"It can read the code in your open projects and send it to an AI model while carrying out coding tasks.","pattern":"^Multi\\.multi\\-nightly$|(?\u003c!\\w)Multi\\ \\(Nightly\\)\\ –\\ Frontier\\ AI\\ Coding\\ Agent(?!\\w)","exclude":null,"domains":[],"examples":["Multi (Nightly) – Frontier AI Coding Agent"]},
+    {"id":"koda","name":"Koda","vendor":"Koda","toolType":"AI coding assistant","risk":"Medium","dataExposure":"It can read the code in your open projects and send it to an AI model to assist with development tasks.","pattern":"^Koda\\.koda$|(?\u003c!\\w)Koda(?!\\w)","exclude":null,"domains":[],"examples":["Koda"]},
+    {"id":"shipping-details-search","name":"Shipping Details \u0026 Search","vendor":"Shipping Details","toolType":"AI chat assistant","risk":"Medium","dataExposure":"Can see the messages you type into its AI chatbot and the tracking numbers and shipment details you enter.","pattern":"(?\u003c!\\w)Shipping\\ Details\\ \\\u0026\\ Search(?!\\w)|^addon@shippingdetails\\.com$","exclude":null,"domains":[],"examples":["Shipping Details \u0026 Search"]},
+    {"id":"translator-web-hover-voice-pdf-ai","name":"Translator — Web, Hover, Voice, PDF \u0026 AI","vendor":"Translator","toolType":"AI writing assistant","risk":"High","dataExposure":"Can read every website you visit, and the text it translates or processes with its AI features may be sent to an AI model.","pattern":"(?\u003c!\\w)Translator\\ —\\ Web,\\ Hover,\\ Voice,\\ PDF\\ \\\u0026\\ AI(?!\\w)|^\\{0dc8db0b\\-9e11\\-40dd\\-bcb8\\-209a8b7ac42f\\}$","exclude":null,"domains":[],"examples":["Translator — Web, Hover, Voice, PDF \u0026 AI"]},
+    {"id":"tool","name":"划词翻译","vendor":"划词翻译","toolType":"AI writing assistant","risk":"High","dataExposure":"Can read every website you visit and the text you select, screenshot, or translate, which can be sent to AI services such as ChatGPT.","pattern":"(?\u003c!\\w)划词翻译(?!\\w)|^\\{0982b844\\-4f35\\-48b7\\-9811\\-6832d916f21c\\}$","exclude":null,"domains":[],"examples":["划词翻译"]},
+    {"id":"photo-editor-search","name":"Photo Editor \u0026 Search","vendor":"Photo Editor \u0026 Search","toolType":"AI image \u0026 video generator","risk":"Medium","dataExposure":"Can see the photos you upload for editing and the prompts you type for AI image generation.","pattern":"(?\u003c!\\w)Photo\\ Editor\\ \\\u0026\\ Search(?!\\w)|^addon@photoeditor\\.net$","exclude":null,"domains":[],"examples":["Photo Editor \u0026 Search"]},
     {
       "id": "rewind",
       "name": "Rewind",

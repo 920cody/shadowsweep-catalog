@@ -4,7 +4,7 @@ This repository publishes the signed list of AI tools that ShadowSweep recognize
 
 | When | What happens | What you do |
 |---|---|---|
-| Every Monday | GitHub looks for popular new AI extensions, drafts entries and checks them. **With the `ANTHROPIC_API_KEY` secret set**, Claude also checks that each one really is an AI tool, and the new tools are published by themselves. | Nothing. |
+| Every Monday | GitHub looks for popular new AI extensions, drafts entries and checks them. **With the `ANTHROPIC_API_KEY` secret set**, Claude also checks that each one really is an AI tool, and the new tools are published by themselves. If anything goes wrong, nothing is published and GitHub emails you "Run failed". | Nothing. If you get a "Run failed" email, follow section 9.7 of the Developer Setup Guide. |
 | Every Monday, without the key (or if Claude couldn't be reached that week) | The same search, but a pull request titled **New AI tools found** is opened instead and GitHub emails you. | Read each row. Anything that isn't an AI tool (a privacy, security or screenshot add-on, a database tool) must come out before you merge. Then click **Merge pull request**, or close it to skip. |
 | When you merge | The catalog is checked, given a new version number, signed with your key, and published to GitHub Pages. | Nothing. ShadowSweep users get it within a day. |
 | Quiet weeks | The check is recorded so GitHub keeps the schedule running. | Nothing. |

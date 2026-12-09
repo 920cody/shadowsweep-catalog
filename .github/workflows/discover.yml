@@ -46,6 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPORT: ${{ runner.temp }}/discovery-report.md
           REVIEWED: ${{ steps.find.outputs.reviewed }}
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
         run: |
           git config user.name "ShadowSweep catalog bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,8 +68,15 @@ jobs:
             git add catalog.json last-checked.txt
             git commit -F "$REPORT"
             git push origin HEAD:main
-            # A push made by this job doesn't start other jobs by itself, so start publishing directly.
+            # A push made by this job doesn't start other jobs by itself, so start publishing directly,
+            # then wait for it, so this run turns red (and GitHub emails you) if publishing fails.
             gh workflow run publish.yml --ref main
+            sleep 15
+            run_id=$(gh run list --workflow publish.yml --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId')
+            if ! gh run watch "$run_id" --exit-status > /dev/null; then
+              echo "::error::The new AI tools were added, but publishing them failed. Open the latest Publish catalog run to see why."
+              exit 1
+            fi
             echo "Published the new AI tools."
             exit 0
           fi
@@ -82,4 +90,10 @@ jobs:
             gh pr edit "$branch" --body-file "$REPORT"
           else
             gh pr create --base main --head "$branch" --title "New AI tools found ($(date -u '+%B %-d, %Y'))" --body-file "$REPORT"
+          fi
+          if [ "$HAS_KEY" = "true" ]; then
+            # The key is set but Claude couldn't check the list (credit ran out, key expired, Claude unavailable).
+            # Turn this run red so GitHub emails you; nothing was published.
+            echo "::error::Claude couldn't check this week's list, so nothing was published. A pull request was opened instead. See the Find new AI tools step for the reason."
+            exit 1
           fi

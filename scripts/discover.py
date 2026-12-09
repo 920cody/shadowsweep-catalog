@@ -210,7 +210,7 @@ def review_with_claude(drafts):
         return drafts
     items = [{"id": d["id"], "name": d["name"], "source": d["_source"]["source"], "publisher": d["vendor"],
               "description": d["_source"]["description"][:400], "readsAllWebsites": d["_source"]["broad"]} for d in drafts]
-    prompt = (
+    prompt_head = (
         "You help maintain ShadowSweep, which tells consumers which AI tools on their PC can reach their data. "
         "For each item below, decide whether it is genuinely an AI tool (it sends user content to an AI model, or runs one). "
         "Your answer is published to every customer without a person checking it, so be strict: a privacy, security, "
@@ -219,17 +219,29 @@ def review_with_claude(drafts):
         f"Reply with only a JSON array. Each element: {{\"id\": same id, \"isAiTool\": true/false, "
         f"\"toolType\": one of {json.dumps(TOOL_TYPES)}, \"risk\": one of [\"Low\",\"Medium\",\"High\",\"Critical\"], "
         "\"dataExposure\": one plain-English sentence on what data it can see, \"vendor\": the company or developer}. "
-        "Use High when it can read every website or records audio/screen; Critical only for always-on screen or audio recording.\n\n"
-        + json.dumps(items, ensure_ascii=False))
-    body = {"model": MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]}
+        "Use High when it can read every website or records audio/screen; Critical only for always-on screen or audio recording.\n\n")
+    reviews = {}
     try:
-        data = http_json("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
-                         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                         timeout=120)
-        text = "".join(part.get("text", "") for part in data.get("content", []))
-        reviews = {r["id"]: r for r in json.loads(text[text.index("["): text.rindex("]") + 1])}
+        # Ten at a time keeps each answer short, so it's never cut off.
+        for start in range(0, len(items), 10):
+            body = {"model": MODEL, "max_tokens": 16000,
+                    "messages": [{"role": "user", "content": prompt_head + json.dumps(items[start:start + 10], ensure_ascii=False)}]}
+            data = http_json("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
+                             headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                             timeout=180)
+            text = "".join(part.get("text", "") for part in data.get("content", []) if part.get("type") == "text")
+            if "[" not in text or "]" not in text:
+                raise ValueError(f"no list in Claude's answer (stop_reason={data.get('stop_reason')}, "
+                                 f"parts={[part.get('type') for part in data.get('content', [])]}, text={text[:200]!r})")
+            for r in json.loads(text[text.index("["): text.rindex("]") + 1]):
+                reviews[r["id"]] = r
         REVIEWED = True
     except Exception as ex:  # noqa: BLE001 - any failure falls back to the defaults
+        if isinstance(ex, urllib.error.HTTPError):
+            try:
+                ex = f"{ex} {ex.read().decode('utf-8', 'replace')[:300]}"
+            except Exception:  # noqa: BLE001
+                pass
         log(f"Claude review failed ({ex}); a pull request will be opened for you to check instead.")
         return drafts
 

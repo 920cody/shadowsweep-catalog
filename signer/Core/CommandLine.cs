@@ -28,6 +28,8 @@ public static class CommandLine
             {
                 "issue" => Issue(args, json),
                 "verify" => Verify(args, json),
+                "transfer" => Transfer(args, json),
+                "online" => OnlineLicenses.Run(args, json, Option, Has),
                 "newkeys" => NewKeys(args, json),
                 "pubkey" => PubKey(args, json),
                 "list" => List(args, json),
@@ -35,6 +37,7 @@ public static class CommandLine
                 "catalog-verify" => CatalogVerify(args, json),
                 "catalog-validate" => CatalogValidate(args, json),
                 "catalog-version" => PrintCatalogVersion(json),
+                "update-sign" => UpdateSign(args, json),
                 "help" or "--help" or "-h" or "/?" => Help(),
                 _ => UsageError($"Unknown command “{args[0]}”.", json)
             };
@@ -62,11 +65,29 @@ public static class CommandLine
         if (name.Length == 0 && email.Length == 0)
             return UsageError("issue needs --name and/or --email.", json);
 
+        var computer = Option(args, "--computer") ?? "";
+        if (computer.Length == 0)
+            return UsageError("issue needs --computer: the customer's computer ID from Settings & license in ShadowSweep (like 7K2M-9QXA-4RTD-H8WP).", json);
+
         var expires = ParseExpiry(args);
         var keyPath = LicenseKeys.RequirePrivateKey(Option(args, "--key"));
-        var license = LicenseKeys.Issue(keyPath, name, email, expires, Option(args, "--id"),
+        var license = LicenseKeys.Issue(keyPath, name, email, expires, Option(args, "--id"), computer,
             Option(args, "--tier") ?? "pro", writeLog: !Has(args, "--no-log"));
+        return PrintIssued(license, args, json);
+    }
 
+    private static int Transfer(string[] args, bool json)
+    {
+        var id = Option(args, "--id") ?? "";
+        var computer = Option(args, "--computer") ?? "";
+        if (id.Length == 0 || computer.Length == 0)
+            return UsageError("transfer needs --id <license ID> and --computer <new computer ID>.", json);
+        var license = LicenseKeys.Transfer(LicenseKeys.RequirePrivateKey(Option(args, "--key")), id, computer, writeLog: !Has(args, "--no-log"));
+        return PrintIssued(license, args, json);
+    }
+
+    private static int PrintIssued(IssuedLicense license, string[] args, bool json)
+    {
         if (json)
         {
             WriteJson(new
@@ -77,6 +98,7 @@ public static class CommandLine
                 email = license.Email,
                 tier = license.Tier,
                 expires = license.Expires?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                computer = license.ComputerId,
                 issuedUtc = license.IssuedAtUtc.ToString("o", CultureInfo.InvariantCulture),
                 customerMessage = Has(args, "--message") ? LicenseKeys.CustomerMessage(license) : null
             });
@@ -113,6 +135,7 @@ public static class CommandLine
                 licenseId = result.LicenseId,
                 tier = result.Tier,
                 expires = result.Expires?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                computer = result.ComputerId,
                 issued = result.Issued?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
             });
         }
@@ -126,6 +149,7 @@ public static class CommandLine
                 if (!string.IsNullOrEmpty(result.Email)) Console.WriteLine($"Email:       {result.Email}");
                 Console.WriteLine($"License ID:  {result.LicenseId}");
                 Console.WriteLine($"Tier:        {result.Tier}");
+                if (!string.IsNullOrEmpty(result.ComputerId)) Console.WriteLine($"Computer:    {result.ComputerId}");
             }
         }
         return result.Valid ? Ok : Invalid;
@@ -146,8 +170,18 @@ public static class CommandLine
         else
         {
             Console.WriteLine($"New private key: {Path.GetFullPath(target)}");
-            Console.WriteLine("Paste this public key into PublicKeyBase64 in src/ShadowSweepWindows/Services/LicenseService.cs:");
-            Console.WriteLine(publicKey);
+            if (Path.GetFileName(target).Contains("activation", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("This is the license service's activation key. Paste this public key into ActivationPublicKeyBase64");
+                Console.WriteLine("(NOT PublicKeyBase64) in src/ShadowSweepWindows/Services/LicenseService.cs:");
+                Console.WriteLine(publicKey);
+                Console.WriteLine("Then, in the shadowsweep.net folder, store the private key file's contents with: npx wrangler pages secret put ACTIVATION_PRIVATE_KEY");
+            }
+            else
+            {
+                Console.WriteLine("Paste this public key into PublicKeyBase64 in src/ShadowSweepWindows/Services/LicenseService.cs:");
+                Console.WriteLine(publicKey);
+            }
         }
         return Ok;
     }
@@ -169,7 +203,8 @@ public static class CommandLine
         if (!string.IsNullOrWhiteSpace(search))
             items = items.Where(l => l.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
                                      l.Email.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                                     l.LicenseId.Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
+                                     l.LicenseId.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                                     l.ComputerId.Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
 
         if (json)
         {
@@ -177,13 +212,14 @@ public static class CommandLine
             {
                 licenseId = l.LicenseId, name = l.Name, email = l.Email, tier = l.Tier,
                 expires = l.Expires?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                computer = l.ComputerId,
                 issuedUtc = l.IssuedAtUtc.ToString("o", CultureInfo.InvariantCulture), key = l.Key
             }));
         }
         else
         {
             foreach (var l in items)
-                Console.WriteLine($"{l.IssuedAtUtc:yyyy-MM-dd}  {l.LicenseId,-20} {l.Name,-28} {(l.Expires?.ToString("yyyy-MM-dd") ?? "lifetime"),-10}");
+                Console.WriteLine($"{l.IssuedAtUtc:yyyy-MM-dd}  {l.LicenseId,-20} {l.Name,-28} {(l.Expires?.ToString("yyyy-MM-dd") ?? "lifetime"),-10}  {l.ComputerId}");
             Console.WriteLine($"{items.Count} license(s). Log: {LicenseKeys.LogPath(keyPath)}");
         }
         return Ok;
@@ -214,6 +250,35 @@ public static class CommandLine
             WriteJson(new { output = result.OutputPath, version = result.Version, published = result.Published, tools = result.Tools });
         else
             Console.WriteLine($"Signed catalog version {result.Version} ({result.Tools} AI tools) written to {result.OutputPath}\nUpload it to the address in AppInfo.CatalogUrl.");
+        return Ok;
+    }
+
+    /// <summary>update-sign --exe ShadowSweepWindows.exe --version 1.2.3 --url https://... [--notes file.txt | --note "..."]... [--out latest.json] [--minimum 1.0.0] [--key private.key]</summary>
+    private static int UpdateSign(string[] args, bool json)
+    {
+        var exe = Option(args, "--exe");
+        var version = Option(args, "--version");
+        var url = Option(args, "--url");
+        if (string.IsNullOrEmpty(exe) || string.IsNullOrEmpty(version) || string.IsNullOrEmpty(url))
+            return UsageError("update-sign needs --exe <ShadowSweepWindows.exe> --version <1.2.3> --url <https://download address>.", json);
+        var notes = new List<string>();
+        var notesFile = Option(args, "--notes");
+        if (!string.IsNullOrEmpty(notesFile))
+        {
+            if (!File.Exists(notesFile))
+                return UsageError($"{notesFile} doesn't exist.", json);
+            notes.AddRange(File.ReadAllLines(notesFile).Select(l => l.Trim().TrimStart('-', '*', '•').Trim()).Where(l => l.Length > 0));
+        }
+        for (var i = 0; i < args.Length - 1; i++)
+            if (args[i] == "--note")
+                notes.Add(args[i + 1]);
+        var output = Option(args, "--out") ?? "latest.json";
+        var result = LicenseKeys.SignUpdate(LicenseKeys.RequirePrivateKey(Option(args, "--key")), exe, version, url, notes, output, Option(args, "--minimum"));
+        if (json)
+            WriteJson(new { output = result.OutputPath, version = result.Version, published = result.Published, sha256 = result.Sha256, size = result.Size, downloadUrl = result.DownloadUrl });
+        else
+            Console.WriteLine($"Signed update file for version {result.Version} ({result.Size:N0} bytes, SHA-256 {result.Sha256[..12]}...) written to {result.OutputPath}\n" +
+                              "Publish it at www.shadowsweep.net/updates/latest.json (Release.cmd does this for you).");
         return Ok;
     }
 
@@ -264,10 +329,17 @@ public static class CommandLine
         Console.WriteLine("""
 ShadowSweep license generator
 
-  issue   --name "Jane Doe" [--email jane@example.com] [--id ORDER-1001]
+  issue   --name "Jane Doe" --computer 7K2M-9QXA-4RTD-H8WP [--email jane@example.com] [--id ORDER-1001]
           [--expires 2027-12-31 | --days 365 | --lifetime] [--tier pro]
           [--message] [--json] [--no-log] [--key <private.key>]
           Prints the new key (or a ready-to-send customer message with --message).
+          The key only works on the computer with that ID (Settings & license in ShadowSweep).
+
+  transfer --id SSW-261119-ABC123 --computer <new computer ID> [--message] [--json]
+          Moves an offline key to a new computer: same name, email and expiry, new key.
+
+  Online licenses (the normal kind; the license service runs on the website, www.shadowsweep.net/api):
+""" + OnlineLicenses.Help + """
 
   verify  <key> [--json] [--key <private.key>]
   list    [--search text] [--json] [--key <private.key>]
@@ -279,6 +351,10 @@ ShadowSweep license generator
   catalog-sign   --in catalog.json [--out catalog.signed.json] [--version auto|<n>] [--key <private.key>]
                  Signs a detection catalog exported with: ShadowSweepWindows.exe --export-catalog catalog.json
   catalog-verify <catalog.signed.json> [--key <private.key>]
+
+  update-sign    --exe ShadowSweepWindows.exe --version 1.2.3 --url https://downloads.shadowsweep.net/ShadowSweepWindows-1.2.3.exe
+                 [--notes notes.txt] [--note "One change"]... [--minimum 1.0.0] [--out latest.json] [--key <private.key>]
+                 Writes the signed file the app checks for new versions. Release.cmd runs this for you.
 
 Signing key lookup: --key, then the SSW_PRIVATE_KEY environment variable, then
 tools\ShadowSweepWindows.KeyGen\keys\private.key, then %LOCALAPPDATA%\ShadowSweep KeyGen\private.key.
@@ -302,13 +378,15 @@ Every issued key is logged to issued-licenses.csv next to the signing key.
             Console.WriteLine("A name or email is required.");
             return Usage;
         }
+        Console.Write("Computer ID (from Settings & license in ShadowSweep): ");
+        var computer = Console.ReadLine()?.Trim() ?? "";
         Console.Write("Expires (yyyy-MM-dd, blank for lifetime): ");
         var expiresText = Console.ReadLine()?.Trim();
         DateTime? expires = string.IsNullOrEmpty(expiresText) ? null : ParseDate(expiresText);
         Console.Write("Order / license ID (optional): ");
         var id = Console.ReadLine()?.Trim();
 
-        var license = LicenseKeys.Issue(LicenseKeys.RequirePrivateKey(), name, email, expires, id);
+        var license = LicenseKeys.Issue(LicenseKeys.RequirePrivateKey(), name, email, expires, id, computer);
         Console.WriteLine();
         Console.WriteLine(LicenseKeys.CustomerMessage(license));
         return Ok;

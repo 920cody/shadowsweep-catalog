@@ -4,216 +4,6 @@
   "notes": "Edit this file and commit. The Publish workflow validates, versions, signs and publishes it automatically.",
   "signatures": [
     {
-      "id": "foundry-toolkit-for-vs-code",
-      "name": "Foundry Toolkit for VS Code",
-      "vendor": "Microsoft",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^ms\\-windows\\-ai\\-studio\\.windows\\-ai\\-studio$|(?<!\\w)Foundry\\ Toolkit\\ for\\ VS\\ Code(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Foundry Toolkit for VS Code"
-      ]
-    },
-    {
-      "id": "keploy-api-testing-mocks-service-virtual",
-      "name": "Keploy: API Testing, Mocks & Service Virtualization",
-      "vendor": "Keploy",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^Keploy\\.keployio$|(?<!\\w)Keploy:\\ API\\ Testing,\\ Mocks\\ \\&\\ Service\\ Virtualization(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Keploy: API Testing, Mocks & Service Virtualization"
-      ]
-    },
-    {
-      "id": "duckduckgo-search-tracker-protection",
-      "name": "DuckDuckGo Search & Tracker Protection",
-      "vendor": "DuckDuckGo",
-      "toolType": "AI browser sidebar",
-      "risk": "High",
-      "dataExposure": "The content of web pages you visit, and anything you select or type while it is active.",
-      "pattern": "(?<!\\w)DuckDuckGo\\ Search\\ \\&\\ Tracker\\ Protection(?!\\w)|^jid1\\-ZAdIEUB7XOzOJw@jetpack$",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "DuckDuckGo Search & Tracker Protection"
-      ]
-    },
-    {
-      "id": "agentforce-vibes",
-      "name": "Agentforce Vibes",
-      "vendor": "Salesforce",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^salesforce\\.salesforcedx\\-einstein\\-gpt$|(?<!\\w)Agentforce\\ Vibes(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Agentforce Vibes"
-      ]
-    },
-    {
-      "id": "qodo-ai-code-review",
-      "name": "Qodo: AI Code Review",
-      "vendor": "Qodo (formerly Codium)",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^Codium\\.codium$|(?<!\\w)Qodo:\\ AI\\ Code\\ Review(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Qodo: AI Code Review"
-      ]
-    },
-    {
-      "id": "cody-ai-code-assistant",
-      "name": "Cody: AI Code Assistant",
-      "vendor": "Sourcegraph",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^sourcegraph\\.cody\\-ai$|(?<!\\w)Cody:\\ AI\\ Code\\ Assistant(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Cody: AI Code Assistant"
-      ]
-    },
-    {
-      "id": "augment-coding-agent-built-for-large-com",
-      "name": "Augment: Coding Agent Built for Large, Complex Codebases",
-      "vendor": "Augment Computing",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^augment\\.vscode\\-augment$|(?<!\\w)Augment:\\ Coding\\ Agent\\ Built\\ for\\ Large,\\ Complex\\ Codebases(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Augment: Coding Agent Built for Large, Complex Codebases"
-      ]
-    },
-    {
-      "id": "eset-browser-privacy-security",
-      "name": "ESET Browser Privacy & Security",
-      "vendor": "ESET",
-      "toolType": "AI browser sidebar",
-      "risk": "High",
-      "dataExposure": "The content of web pages you visit, and anything you select or type while it is active.",
-      "pattern": "(?<!\\w)ESET\\ Browser\\ Privacy\\ \\&\\ Security(?!\\w)|^browserextension@eset\\.com$",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "ESET Browser Privacy & Security"
-      ]
-    },
-    {
-      "id": "dbcode-sql-database-client-for-postgres-",
-      "name": "DBCode - SQL & Database Client for Postgres, MySQL, MongoDB & more",
-      "vendor": "DBCode",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^DBCode\\.dbcode$|(?<!\\w)DBCode\\ \\-\\ SQL\\ \\&\\ Database\\ Client\\ for\\ Postgres,\\ MySQL,\\ MongoDB\\ \\&\\ more(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "DBCode - SQL & Database Client for Postgres, MySQL, MongoDB & more"
-      ]
-    },
-    {
-      "id": "coderabbit",
-      "name": "CodeRabbit",
-      "vendor": "CodeRabbit Inc.",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^CodeRabbit\\.coderabbit\\-vscode$|(?<!\\w)CodeRabbit(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "CodeRabbit"
-      ]
-    },
-    {
-      "id": "full-page-screenshot-screen-capture-by-f",
-      "name": "Full Page Screenshot - Screen Capture by FireShot",
-      "vendor": "TruePage Solutions",
-      "toolType": "AI browser sidebar",
-      "risk": "High",
-      "dataExposure": "The content of web pages you visit, and anything you select or type while it is active.",
-      "pattern": "(?<!\\w)Full\\ Page\\ Screenshot\\ \\-\\ Screen\\ Capture\\ by\\ FireShot(?!\\w)|^\\{0b457cAA\\-602d\\-484a\\-8fe7\\-c1d894a011ba\\}$",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Full Page Screenshot - Screen Capture by FireShot"
-      ]
-    },
-    {
-      "id": "supabase",
-      "name": "Supabase",
-      "vendor": "Supabase",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^Supabase\\.vscode\\-supabase\\-extension$|(?<!\\w)Supabase(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Supabase"
-      ]
-    },
-    {
-      "id": "context7-mcp-server",
-      "name": "Context7 MCP Server",
-      "vendor": "Upstash",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^Upstash\\.context7\\-mcp$|(?<!\\w)Context7\\ MCP\\ Server(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Context7 MCP Server"
-      ]
-    },
-    {
-      "id": "opencode-gui",
-      "name": "OpenCode GUI",
-      "vendor": "Tanishq Kancharla",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^TanishqKancharla\\.opencode\\-vscode$|(?<!\\w)OpenCode\\ GUI(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "OpenCode GUI"
-      ]
-    },
-    {
-      "id": "zoo-code",
-      "name": "Zoo Code",
-      "vendor": "Zoo Code Organization",
-      "toolType": "AI coding assistant",
-      "risk": "Medium",
-      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
-      "pattern": "^ZooCodeOrganization\\.zoo\\-code$|(?<!\\w)Zoo\\ Code(?!\\w)",
-      "exclude": null,
-      "domains": [],
-      "examples": [
-        "Zoo Code"
-      ]
-    },
-    {
       "id": "rewind",
       "name": "Rewind",
       "vendor": "Rewind AI",
@@ -250,6 +40,72 @@
       "exclude": null,
       "domains": [
         "screenpi.pe"
+      ]
+    },
+    {
+      "id": "cluely",
+      "name": "Cluely",
+      "vendor": "Cluely",
+      "toolType": "AI screen & activity recorder",
+      "risk": "Critical",
+      "dataExposure": "Everything on your screen and the audio of your calls, sent to AI in real time through a hidden overlay that others in a meeting can't see.",
+      "pattern": "\\bCluely\\b|\\bOpenCluely\\b|\\bPluely\\b",
+      "exclude": null,
+      "domains": [
+        "cluely.com"
+      ],
+      "examples": [
+        "Cluely",
+        "OpenCluely"
+      ]
+    },
+    {
+      "id": "highlight",
+      "name": "Highlight AI",
+      "vendor": "Highlight",
+      "toolType": "AI screen & activity recorder",
+      "risk": "Critical",
+      "dataExposure": "What's on your screen in the apps you choose, plus recordings and transcripts of your meetings.",
+      "pattern": "\\bHighlight ?AI\\b|\\bhighlightai\\b",
+      "exclude": null,
+      "domains": [
+        "highlightai.com"
+      ],
+      "examples": [
+        "Highlight AI"
+      ]
+    },
+    {
+      "id": "wisprflow",
+      "name": "Wispr Flow",
+      "vendor": "Wispr AI",
+      "toolType": "AI voice dictation tool",
+      "risk": "High",
+      "dataExposure": "Your voice whenever you dictate and, with Context Awareness (on by default), text from the app you're typing into. Dictations are kept on its servers unless Privacy Mode is on.",
+      "pattern": "\\bWispr( ?Flow)?\\b",
+      "exclude": null,
+      "domains": [
+        "wisprflow.ai"
+      ],
+      "examples": [
+        "Wispr Flow"
+      ]
+    },
+    {
+      "id": "pieces",
+      "name": "Pieces",
+      "vendor": "Pieces for Developers",
+      "toolType": "AI coding assistant",
+      "risk": "High",
+      "dataExposure": "Code and notes you save, and with its long-term memory turned on, what you work on across apps on this PC.",
+      "pattern": "\\bPieces (for Developers|OS|Desktop)\\b|\\bpieces\\.app\\b|^MeshIntelligentTechnologies\\.",
+      "exclude": null,
+      "domains": [
+        "pieces.app"
+      ],
+      "examples": [
+        "Pieces for Developers",
+        "Pieces OS"
       ]
     },
     {
@@ -562,6 +418,90 @@
       "exclude": null,
       "domains": [
         "supermaven.com"
+      ]
+    },
+    {
+      "id": "foundry-toolkit-for-vs-code",
+      "name": "Foundry Toolkit for VS Code",
+      "vendor": "Microsoft",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^ms\\-windows\\-ai\\-studio\\.windows\\-ai\\-studio$|(?<!\\w)Foundry\\ Toolkit\\ for\\ VS\\ Code(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Foundry Toolkit for VS Code"
+      ]
+    },
+    {
+      "id": "agentforce-vibes",
+      "name": "Agentforce Vibes",
+      "vendor": "Salesforce",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^salesforce\\.salesforcedx\\-einstein\\-gpt$|(?<!\\w)Agentforce\\ Vibes(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Agentforce Vibes"
+      ]
+    },
+    {
+      "id": "coderabbit",
+      "name": "CodeRabbit",
+      "vendor": "CodeRabbit Inc.",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^CodeRabbit\\.coderabbit\\-vscode$|(?<!\\w)CodeRabbit(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "CodeRabbit"
+      ]
+    },
+    {
+      "id": "context7-mcp-server",
+      "name": "Context7 MCP Server",
+      "vendor": "Upstash",
+      "toolType": "AI coding assistant",
+      "risk": "Low",
+      "dataExposure": "Questions your AI coding assistant asks about libraries, sent to Upstash's Context7 service to fetch up-to-date documentation.",
+      "pattern": "^Upstash\\.context7\\-mcp$|(?<!\\w)Context7\\ MCP\\ Server(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Context7 MCP Server"
+      ]
+    },
+    {
+      "id": "opencode-gui",
+      "name": "OpenCode GUI",
+      "vendor": "Tanishq Kancharla",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^TanishqKancharla\\.opencode\\-vscode$|(?<!\\w)OpenCode\\ GUI(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "OpenCode GUI"
+      ]
+    },
+    {
+      "id": "zoo-code",
+      "name": "Zoo Code",
+      "vendor": "Zoo Code Organization",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^ZooCodeOrganization\\.zoo\\-code$|(?<!\\w)Zoo\\ Code(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Zoo Code"
       ]
     },
     {
@@ -917,6 +857,130 @@
       ]
     },
     {
+      "id": "janitorai",
+      "name": "Janitor AI",
+      "vendor": "JanitorAI",
+      "toolType": "Uncensored AI chatbot",
+      "risk": "High",
+      "dataExposure": "Role-play and chat with few or no content filters, often including adult content, plus anything you tell the characters.",
+      "pattern": "\\bJanitor ?AI\\b",
+      "exclude": null,
+      "domains": [
+        "janitorai.com"
+      ]
+    },
+    {
+      "id": "crushon",
+      "name": "CrushOn.AI",
+      "vendor": "CrushOn",
+      "toolType": "Uncensored AI chatbot",
+      "risk": "High",
+      "dataExposure": "Role-play and chat with few or no content filters, often including adult content, plus anything you tell the characters.",
+      "pattern": "\\bCrushOn(\\.AI| AI)?\\b",
+      "exclude": null,
+      "domains": [
+        "crushon.ai"
+      ]
+    },
+    {
+      "id": "spicychat",
+      "name": "SpicyChat",
+      "vendor": "SpicyChat",
+      "toolType": "Uncensored AI chatbot",
+      "risk": "High",
+      "dataExposure": "Role-play and chat with few or no content filters, often including adult content, plus anything you tell the characters.",
+      "pattern": "\\bSpicyChat\\b",
+      "exclude": null,
+      "domains": [
+        "spicychat.ai"
+      ]
+    },
+    {
+      "id": "candyai",
+      "name": "Candy.ai",
+      "vendor": "Candy.ai",
+      "toolType": "Uncensored AI chatbot",
+      "risk": "High",
+      "dataExposure": "Role-play and chat with few or no content filters, often including adult content, plus anything you tell the characters.",
+      "pattern": "\\bCandy\\.ai\\b|\\bCandy AI\\b",
+      "exclude": null,
+      "domains": [
+        "candy.ai"
+      ]
+    },
+    {
+      "id": "chai",
+      "name": "Chai",
+      "vendor": "Chai Research",
+      "toolType": "Uncensored AI chatbot",
+      "risk": "High",
+      "dataExposure": "Role-play and chat with few or no content filters, often including adult content, plus anything you tell the characters.",
+      "pattern": "\\bChai (AI|Research)\\b|^Chai$",
+      "exclude": null,
+      "domains": []
+    },
+    {
+      "id": "deepswap",
+      "name": "DeepSwap",
+      "vendor": "DeepSwap",
+      "toolType": "AI deepfake & face-swap tool",
+      "risk": "High",
+      "dataExposure": "Photos of real people you upload, which it can turn into fake pictures or videos of them.",
+      "pattern": "\\bDeepSwap\\b",
+      "exclude": null,
+      "domains": [
+        "deepswap.ai"
+      ]
+    },
+    {
+      "id": "reface",
+      "name": "Reface",
+      "vendor": "Reface",
+      "toolType": "AI deepfake & face-swap tool",
+      "risk": "High",
+      "dataExposure": "Photos of real people you upload, which it can turn into fake pictures or videos of them.",
+      "pattern": "\\bReface\\b",
+      "exclude": null,
+      "domains": [
+        "reface.ai"
+      ]
+    },
+    {
+      "id": "facefusion",
+      "name": "FaceFusion",
+      "vendor": "FaceFusion",
+      "toolType": "AI deepfake & face-swap tool",
+      "risk": "High",
+      "dataExposure": "Photos of real people you upload, which it can turn into fake pictures or videos of them.",
+      "pattern": "\\bFaceFusion\\b",
+      "exclude": null,
+      "domains": [
+        "facefusion.io"
+      ]
+    },
+    {
+      "id": "deeplivecam",
+      "name": "Deep-Live-Cam",
+      "vendor": "Open source",
+      "toolType": "AI deepfake & face-swap tool",
+      "risk": "High",
+      "dataExposure": "Photos of real people you upload, which it can turn into fake pictures or videos of them.",
+      "pattern": "\\bDeep-?Live-?Cam\\b|\\broop-unleashed\\b",
+      "exclude": null,
+      "domains": []
+    },
+    {
+      "id": "deepfake-generic",
+      "name": "Deepfake or face-swap tool",
+      "vendor": "Unknown developer",
+      "toolType": "AI deepfake & face-swap tool",
+      "risk": "High",
+      "dataExposure": "Photos of real people you upload, which it can turn into fake pictures or videos of them.",
+      "pattern": "\\b(deep ?fakes?|face ?swap(per|ping)?|nudif(y|ier)|undress(er)? ?(AI|app))\\b",
+      "exclude": "detect|protect|spot|check|guard|scanner",
+      "domains": []
+    },
+    {
       "id": "grammarly",
       "name": "Grammarly",
       "vendor": "Grammarly",
@@ -1083,6 +1147,1081 @@
       "exclude": null,
       "domains": [
         "anythingllm.com"
+      ]
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "vendor": "Amazon",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^Kiro$|\\bkiro\\.dev\\b|\\bKiro IDE\\b",
+      "exclude": null,
+      "domains": [
+        "kiro.dev"
+      ]
+    },
+    {
+      "id": "trae",
+      "name": "Trae",
+      "vendor": "ByteDance",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^Trae( CN)?$|\\btrae\\.ai\\b|\\bTrae IDE\\b",
+      "exclude": null,
+      "domains": [
+        "trae.ai"
+      ]
+    },
+    {
+      "id": "augment",
+      "name": "Augment Code",
+      "vendor": "Augment",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "\\bAugment ?Code\\b|^Augment: Coding Agent\\b|^augment\\.vscode-augment$",
+      "exclude": null,
+      "domains": [
+        "augmentcode.com"
+      ],
+      "examples": [
+        "Augment Code",
+        "Augment: Coding Agent Built for Large, Complex Codebases",
+        "augment.vscode-augment"
+      ]
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "vendor": "Sourcegraph",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "\\bampcode\\b|^sourcegraph\\.amp$|\\bAmp Code\\b",
+      "exclude": null,
+      "domains": [
+        "ampcode.com"
+      ],
+      "examples": [
+        "Amp Code",
+        "ampcode"
+      ]
+    },
+    {
+      "id": "cody",
+      "name": "Cody",
+      "vendor": "Sourcegraph",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "\\bSourcegraph Cody\\b|\\bCody AI\\b|^Cody: AI Code Assistant$|^sourcegraph\\.cody-ai$",
+      "exclude": null,
+      "domains": [
+        "sourcegraph.com"
+      ],
+      "examples": [
+        "Sourcegraph Cody",
+        "Cody: AI Code Assistant",
+        "sourcegraph.cody-ai"
+      ]
+    },
+    {
+      "id": "qodo",
+      "name": "Qodo",
+      "vendor": "Qodo",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "\\bQodo\\b|\\bCodium ?AI\\b|\\bCodiumate\\b|^Codium\\.codium$",
+      "exclude": null,
+      "domains": [
+        "qodo.ai"
+      ],
+      "examples": [
+        "Qodo: AI Code Review",
+        "Codium.codium"
+      ]
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "vendor": "Aider",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "\\baider-chat\\b|^aider(\\.exe)?$",
+      "exclude": null,
+      "domains": [
+        "aider.chat"
+      ]
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "vendor": "Warp",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Commands you type and their output in the terminal, and anything you ask its AI agent, which can run commands on your PC.",
+      "pattern": "^Warp( Terminal)?$|\\bwarp\\.dev\\b|^dev\\.warp\\.",
+      "exclude": null,
+      "domains": [
+        "warp.dev"
+      ]
+    },
+    {
+      "id": "jetbrainsai",
+      "name": "JetBrains AI Assistant",
+      "vendor": "JetBrains",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "\\bJetBrains AI( Assistant)?\\b|\\bJunie\\b",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "JetBrains AI Assistant",
+        "Junie"
+      ]
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "vendor": "Cognition",
+      "toolType": "AI agent",
+      "risk": "Medium",
+      "dataExposure": "Source code, repositories and accounts you connect, which it works on by itself in the cloud.",
+      "pattern": "\\bDevin ?AI\\b|\\bdevin\\.ai\\b|\\bCognition Labs\\b",
+      "exclude": null,
+      "domains": [
+        "devin.ai"
+      ],
+      "examples": [
+        "Devin AI"
+      ]
+    },
+    {
+      "id": "replit",
+      "name": "Replit",
+      "vendor": "Replit",
+      "toolType": "AI app builder",
+      "risk": "Medium",
+      "dataExposure": "App ideas, code, files and any keys or passwords you paste in while it builds an app for you; the app it makes is hosted on its servers.",
+      "pattern": "\\bReplit\\b",
+      "exclude": null,
+      "domains": [
+        "replit.com"
+      ]
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "vendor": "Lovable",
+      "toolType": "AI app builder",
+      "risk": "Medium",
+      "dataExposure": "App ideas, code, files and any keys or passwords you paste in while it builds an app for you; the app it makes is hosted on its servers.",
+      "pattern": "\\blovable\\.dev\\b|^Lovable$|\\bLovable AI\\b",
+      "exclude": null,
+      "domains": [
+        "lovable.dev"
+      ]
+    },
+    {
+      "id": "bolt",
+      "name": "Bolt",
+      "vendor": "StackBlitz",
+      "toolType": "AI app builder",
+      "risk": "Medium",
+      "dataExposure": "App ideas, code, files and any keys or passwords you paste in while it builds an app for you; the app it makes is hosted on its servers.",
+      "pattern": "\\bbolt\\.new\\b",
+      "exclude": null,
+      "domains": [
+        "bolt.new"
+      ],
+      "examples": [
+        "bolt.new"
+      ]
+    },
+    {
+      "id": "v0",
+      "name": "v0",
+      "vendor": "Vercel",
+      "toolType": "AI app builder",
+      "risk": "Medium",
+      "dataExposure": "App ideas, code, files and any keys or passwords you paste in while it builds an app for you; the app it makes is hosted on its servers.",
+      "pattern": "\\bv0\\.(dev|app)\\b|\\bv0 by Vercel\\b",
+      "exclude": null,
+      "domains": [
+        "v0.dev",
+        "v0.app"
+      ],
+      "examples": [
+        "v0 by Vercel",
+        "v0.dev"
+      ]
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "vendor": "Google",
+      "toolType": "AI chat assistant",
+      "risk": "Medium",
+      "dataExposure": "Documents, notes, recordings and links you add as sources, and your questions about them.",
+      "pattern": "\\bNotebookLM\\b",
+      "exclude": null,
+      "domains": [
+        "notebooklm.google.com"
+      ]
+    },
+    {
+      "id": "aistudio",
+      "name": "Google AI Studio",
+      "vendor": "Google",
+      "toolType": "AI chat assistant",
+      "risk": "Medium",
+      "dataExposure": "Anything you type, paste or upload into the assistant, plus any files, screenshots or connected accounts you give it. On the free tier, Google may use what you send to improve its products.",
+      "pattern": "\\bGoogle AI Studio\\b",
+      "exclude": null,
+      "domains": [
+        "aistudio.google.com"
+      ],
+      "examples": [
+        "Google AI Studio"
+      ]
+    },
+    {
+      "id": "youcom",
+      "name": "You.com",
+      "vendor": "You.com",
+      "toolType": "AI chat assistant",
+      "risk": "Medium",
+      "dataExposure": "Anything you type, paste or upload into the assistant, plus any files, screenshots or connected accounts you give it.",
+      "pattern": "\\bYou\\.com\\b",
+      "exclude": null,
+      "domains": [
+        "you.com"
+      ]
+    },
+    {
+      "id": "phind",
+      "name": "Phind",
+      "vendor": "Phind",
+      "toolType": "AI chat assistant",
+      "risk": "Medium",
+      "dataExposure": "Anything you type, paste or upload into the assistant, plus any files, screenshots or connected accounts you give it.",
+      "pattern": "\\bPhind\\b",
+      "exclude": null,
+      "domains": [
+        "phind.com"
+      ]
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "vendor": "OpenRouter",
+      "toolType": "AI chat assistant",
+      "risk": "Medium",
+      "dataExposure": "Anything you type or upload, which it passes to whichever AI company's model you pick, each with its own data rules.",
+      "pattern": "\\bOpenRouter\\b",
+      "exclude": null,
+      "domains": [
+        "openrouter.ai"
+      ]
+    },
+    {
+      "id": "deepai",
+      "name": "DeepAI",
+      "vendor": "DeepAI",
+      "toolType": "AI chat assistant",
+      "risk": "Medium",
+      "dataExposure": "Anything you type, paste or upload into the assistant, plus any files, screenshots or connected accounts you give it.",
+      "pattern": "\\bDeepAI\\b",
+      "exclude": null,
+      "domains": [
+        "deepai.org"
+      ]
+    },
+    {
+      "id": "duckai",
+      "name": "Duck.ai",
+      "vendor": "DuckDuckGo",
+      "toolType": "AI chat assistant",
+      "risk": "Low",
+      "dataExposure": "Anything you type into the chat. DuckDuckGo removes your IP address before passing it to the AI model and says chats aren't used for training.",
+      "pattern": "\\bDuck\\.ai\\b|\\bDuckDuckGo AI Chat\\b",
+      "exclude": null,
+      "domains": [
+        "duck.ai"
+      ],
+      "examples": [
+        "Duck.ai"
+      ]
+    },
+    {
+      "id": "zai",
+      "name": "Z.ai (GLM)",
+      "vendor": "Zhipu AI",
+      "toolType": "AI chat assistant",
+      "risk": "High",
+      "dataExposure": "Anything you type, paste or upload into the assistant, plus any files, screenshots or connected accounts you give it. Its privacy policy says data is stored on servers in the People's Republic of China.",
+      "pattern": "\\bZ\\.ai\\b|\\bChatGLM\\b|\\bZhipu\\b",
+      "exclude": null,
+      "domains": [
+        "z.ai",
+        "chatglm.cn",
+        "bigmodel.cn"
+      ],
+      "examples": [
+        "Z.ai",
+        "ChatGLM"
+      ]
+    },
+    {
+      "id": "doubao",
+      "name": "Doubao",
+      "vendor": "ByteDance",
+      "toolType": "AI chat assistant",
+      "risk": "High",
+      "dataExposure": "Anything you type, paste or upload into the assistant, plus any files, screenshots or connected accounts you give it. Its privacy policy says data is stored on servers in the People's Republic of China.",
+      "pattern": "\\bDoubao\\b",
+      "exclude": null,
+      "domains": [
+        "doubao.com"
+      ]
+    },
+    {
+      "id": "ernie",
+      "name": "ERNIE Bot",
+      "vendor": "Baidu",
+      "toolType": "AI chat assistant",
+      "risk": "High",
+      "dataExposure": "Anything you type, paste or upload into the assistant, plus any files, screenshots or connected accounts you give it. Its privacy policy says data is stored on servers in the People's Republic of China.",
+      "pattern": "\\bERNIE Bot\\b|\\bWenxin ?Yiyan\\b|\\bYiyan\\b",
+      "exclude": null,
+      "domains": [
+        "yiyan.baidu.com"
+      ],
+      "examples": [
+        "ERNIE Bot"
+      ]
+    },
+    {
+      "id": "hailuo",
+      "name": "Hailuo AI",
+      "vendor": "MiniMax",
+      "toolType": "AI image & video generator",
+      "risk": "High",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos. Its privacy policy says data is stored on servers in the People's Republic of China.",
+      "pattern": "\\bHailuo( ?AI)?\\b|\\bMiniMax (AI|Hailuo|Agent)\\b",
+      "exclude": null,
+      "domains": [
+        "hailuoai.com"
+      ],
+      "examples": [
+        "Hailuo AI"
+      ]
+    },
+    {
+      "id": "gauth",
+      "name": "Gauth",
+      "vendor": "ByteDance",
+      "toolType": "AI chat assistant",
+      "risk": "Low",
+      "dataExposure": "Photos of homework and questions you ask it.",
+      "pattern": "\\bGauth(math)?\\b",
+      "exclude": null,
+      "domains": [
+        "gauthmath.com"
+      ]
+    },
+    {
+      "id": "notta",
+      "name": "Notta",
+      "vendor": "Notta",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Audio from your meetings and calls, transcripts, attendee names, and often your calendar.",
+      "pattern": "\\bNotta\\b",
+      "exclude": null,
+      "domains": [
+        "notta.ai"
+      ]
+    },
+    {
+      "id": "tactiq",
+      "name": "Tactiq",
+      "vendor": "Tactiq",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Audio from your meetings and calls, transcripts, attendee names, and often your calendar.",
+      "pattern": "\\bTactiq\\b",
+      "exclude": null,
+      "domains": [
+        "tactiq.io"
+      ]
+    },
+    {
+      "id": "meetgeek",
+      "name": "MeetGeek",
+      "vendor": "MeetGeek",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Audio from your meetings and calls, transcripts, attendee names, and often your calendar.",
+      "pattern": "\\bMeetGeek\\b",
+      "exclude": null,
+      "domains": [
+        "meetgeek.ai"
+      ]
+    },
+    {
+      "id": "supernormal",
+      "name": "Supernormal",
+      "vendor": "Supernormal",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Audio from your meetings and calls, transcripts, attendee names, and often your calendar.",
+      "pattern": "^Supernormal$|\\bSupernormal AI\\b|\\bsupernormal\\.com\\b",
+      "exclude": null,
+      "domains": [
+        "supernormal.com"
+      ],
+      "examples": [
+        "Supernormal"
+      ]
+    },
+    {
+      "id": "bluedot",
+      "name": "Bluedot",
+      "vendor": "Bluedot",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Audio from your meetings and calls, transcripts, attendee names, and often your calendar.",
+      "pattern": "\\bBluedot (AI|Note ?Taker|Meeting)\\b|\\bbluedothq\\b|^Bluedot$",
+      "exclude": null,
+      "domains": [
+        "bluedothq.com"
+      ],
+      "examples": [
+        "Bluedot"
+      ]
+    },
+    {
+      "id": "avoma",
+      "name": "Avoma",
+      "vendor": "Avoma",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Audio from your meetings and calls, transcripts, attendee names, and often your calendar.",
+      "pattern": "\\bAvoma\\b",
+      "exclude": null,
+      "domains": [
+        "avoma.com"
+      ]
+    },
+    {
+      "id": "sembly",
+      "name": "Sembly",
+      "vendor": "Sembly AI",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Audio from your meetings and calls, transcripts, attendee names, and often your calendar.",
+      "pattern": "\\bSembly( ?AI)?\\b",
+      "exclude": null,
+      "domains": [
+        "sembly.ai"
+      ]
+    },
+    {
+      "id": "plaud",
+      "name": "Plaud",
+      "vendor": "Plaud",
+      "toolType": "AI meeting recorder",
+      "risk": "High",
+      "dataExposure": "Recordings of meetings, calls and conversations from its recorder, with transcripts and summaries.",
+      "pattern": "\\bPlaud\\b",
+      "exclude": null,
+      "domains": [
+        "plaud.ai"
+      ]
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "vendor": "Midjourney",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bMidjourney\\b",
+      "exclude": null,
+      "domains": [
+        "midjourney.com"
+      ]
+    },
+    {
+      "id": "leonardo",
+      "name": "Leonardo.Ai",
+      "vendor": "Canva",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bLeonardo\\.?Ai\\b|\\bLeonardo AI\\b",
+      "exclude": null,
+      "domains": [
+        "leonardo.ai"
+      ],
+      "examples": [
+        "Leonardo.Ai"
+      ]
+    },
+    {
+      "id": "ideogram",
+      "name": "Ideogram",
+      "vendor": "Ideogram",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bIdeogram\\b",
+      "exclude": null,
+      "domains": [
+        "ideogram.ai"
+      ]
+    },
+    {
+      "id": "krea",
+      "name": "Krea",
+      "vendor": "Krea",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bKrea( ?AI|\\.ai)\\b",
+      "exclude": null,
+      "domains": [
+        "krea.ai"
+      ],
+      "examples": [
+        "Krea AI"
+      ]
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "vendor": "Runway",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bRunway ?ML\\b|\\bRunway AI\\b",
+      "exclude": null,
+      "domains": [
+        "runwayml.com"
+      ],
+      "examples": [
+        "Runway ML"
+      ]
+    },
+    {
+      "id": "pika",
+      "name": "Pika",
+      "vendor": "Pika Labs",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bPika (Labs|AI)\\b|\\bpika\\.art\\b",
+      "exclude": null,
+      "domains": [
+        "pika.art"
+      ],
+      "examples": [
+        "Pika Labs"
+      ]
+    },
+    {
+      "id": "luma",
+      "name": "Luma AI",
+      "vendor": "Luma AI",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bLuma ?AI\\b|\\blumalabs\\b",
+      "exclude": null,
+      "domains": [
+        "lumalabs.ai"
+      ]
+    },
+    {
+      "id": "kling",
+      "name": "Kling",
+      "vendor": "Kuaishou",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bKling ?AI\\b|^Kling$|\\bkling\\.ai\\b",
+      "exclude": null,
+      "domains": [
+        "kling.ai",
+        "klingai.com"
+      ],
+      "examples": [
+        "Kling AI"
+      ]
+    },
+    {
+      "id": "higgsfield",
+      "name": "Higgsfield",
+      "vendor": "Higgsfield",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bHiggsfield\\b",
+      "exclude": null,
+      "domains": [
+        "higgsfield.ai"
+      ]
+    },
+    {
+      "id": "heygen",
+      "name": "HeyGen",
+      "vendor": "HeyGen",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Videos, photos and voice recordings you upload, which it can turn into talking avatars of real people.",
+      "pattern": "\\bHeyGen\\b",
+      "exclude": null,
+      "domains": [
+        "heygen.com"
+      ]
+    },
+    {
+      "id": "synthesia",
+      "name": "Synthesia",
+      "vendor": "Synthesia",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Scripts, videos and recordings of yourself you upload to make AI avatars.",
+      "pattern": "\\bSynthesia\\b",
+      "exclude": null,
+      "domains": [
+        "synthesia.io"
+      ]
+    },
+    {
+      "id": "invideo",
+      "name": "InVideo",
+      "vendor": "InVideo",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bInVideo\\b",
+      "exclude": null,
+      "domains": [
+        "invideo.io"
+      ]
+    },
+    {
+      "id": "civitai",
+      "name": "Civitai",
+      "vendor": "Civitai",
+      "toolType": "AI image & video generator",
+      "risk": "High",
+      "dataExposure": "Prompts and images you upload. It hosts many community models and images, including adult content and models that copy real people's faces.",
+      "pattern": "\\bCivitai\\b",
+      "exclude": null,
+      "domains": [
+        "civitai.com"
+      ]
+    },
+    {
+      "id": "seaart",
+      "name": "SeaArt",
+      "vendor": "SeaArt",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bSeaArt\\b",
+      "exclude": null,
+      "domains": [
+        "seaart.ai"
+      ]
+    },
+    {
+      "id": "openart",
+      "name": "OpenArt",
+      "vendor": "OpenArt",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Prompts, photos and videos you upload, including pictures of real people, which it can use to make new images or videos.",
+      "pattern": "\\bOpenArt\\b",
+      "exclude": null,
+      "domains": [
+        "openart.ai"
+      ]
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "vendor": "Comfy Org",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Runs on this PC, so pictures stay here, but it can make realistic or explicit images of real people from their photos.",
+      "pattern": "\\bComfyUI\\b",
+      "exclude": null,
+      "domains": [
+        "comfy.org"
+      ]
+    },
+    {
+      "id": "sdwebui",
+      "name": "Stable Diffusion WebUI",
+      "vendor": "AUTOMATIC1111 and others",
+      "toolType": "AI image & video generator",
+      "risk": "Medium",
+      "dataExposure": "Runs on this PC, so pictures stay here, but it can make realistic or explicit images of real people from their photos.",
+      "pattern": "\\bstable-diffusion-webui\\b|\\bAUTOMATIC1111\\b|\\bStable Diffusion (WebUI|web UI|Forge)\\b|\\bsd-webui\\b|\\bFooocus\\b|\\bInvoke ?AI\\b",
+      "exclude": null,
+      "domains": [
+        "stablediffusionweb.com"
+      ],
+      "examples": [
+        "Stable Diffusion WebUI Forge",
+        "Fooocus",
+        "InvokeAI"
+      ]
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "vendor": "ElevenLabs",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Medium",
+      "dataExposure": "Text, audio and voice recordings you give it. Some can copy a person's voice from a short sample.",
+      "pattern": "\\bEleven ?Labs\\b",
+      "exclude": null,
+      "domains": [
+        "elevenlabs.io"
+      ],
+      "examples": [
+        "ElevenLabs"
+      ]
+    },
+    {
+      "id": "speechify",
+      "name": "Speechify",
+      "vendor": "Speechify",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Low",
+      "dataExposure": "Documents, web pages and text you have it read aloud.",
+      "pattern": "\\bSpeechify\\b",
+      "exclude": null,
+      "domains": [
+        "speechify.com"
+      ]
+    },
+    {
+      "id": "descript",
+      "name": "Descript",
+      "vendor": "Descript",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Medium",
+      "dataExposure": "Audio and video recordings you edit, and voice samples for its voice clone.",
+      "pattern": "\\bDescript\\b",
+      "exclude": null,
+      "domains": [
+        "descript.com"
+      ]
+    },
+    {
+      "id": "murf",
+      "name": "Murf AI",
+      "vendor": "Murf",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Medium",
+      "dataExposure": "Text, audio and voice recordings you give it. Some can copy a person's voice from a short sample.",
+      "pattern": "\\bMurf( ?AI|\\.ai)\\b",
+      "exclude": null,
+      "domains": [
+        "murf.ai"
+      ],
+      "examples": [
+        "Murf AI"
+      ]
+    },
+    {
+      "id": "playht",
+      "name": "PlayHT",
+      "vendor": "PlayHT",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Medium",
+      "dataExposure": "Text, audio and voice recordings you give it. Some can copy a person's voice from a short sample.",
+      "pattern": "\\bPlay\\.?ht\\b",
+      "exclude": null,
+      "domains": [
+        "play.ht"
+      ],
+      "examples": [
+        "PlayHT"
+      ]
+    },
+    {
+      "id": "resemble",
+      "name": "Resemble AI",
+      "vendor": "Resemble AI",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Medium",
+      "dataExposure": "Text, audio and voice recordings you give it. Some can copy a person's voice from a short sample.",
+      "pattern": "\\bResemble ?AI\\b",
+      "exclude": null,
+      "domains": [
+        "resemble.ai"
+      ]
+    },
+    {
+      "id": "suno",
+      "name": "Suno",
+      "vendor": "Suno",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Low",
+      "dataExposure": "Lyrics, prompts and audio you upload to make songs.",
+      "pattern": "^Suno$|\\bSuno AI\\b|\\bsuno\\.com\\b",
+      "exclude": null,
+      "domains": [
+        "suno.com"
+      ],
+      "examples": [
+        "Suno"
+      ]
+    },
+    {
+      "id": "udio",
+      "name": "Udio",
+      "vendor": "Udio",
+      "toolType": "AI voice & voice-cloning tool",
+      "risk": "Low",
+      "dataExposure": "Lyrics, prompts and audio you upload to make songs.",
+      "pattern": "\\bUdio\\b",
+      "exclude": null,
+      "domains": [
+        "udio.com"
+      ]
+    },
+    {
+      "id": "polybuzz",
+      "name": "PolyBuzz",
+      "vendor": "PolyBuzz",
+      "toolType": "AI companion app",
+      "risk": "Medium",
+      "dataExposure": "Personal conversations, which may include sensitive details about your life and relationships. Characters are made by other users and filters are light.",
+      "pattern": "\\bPolyBuzz\\b",
+      "exclude": null,
+      "domains": [
+        "polybuzz.ai"
+      ]
+    },
+    {
+      "id": "nomi",
+      "name": "Nomi",
+      "vendor": "Glimpse.ai",
+      "toolType": "AI companion app",
+      "risk": "Medium",
+      "dataExposure": "Personal conversations, which may include sensitive details about your life and relationships. Meant for adults; allows romantic and explicit chat.",
+      "pattern": "\\bNomi( ?AI|\\.ai)\\b|\\bGlimpse\\.?AI\\b",
+      "exclude": null,
+      "domains": [
+        "nomi.ai"
+      ],
+      "examples": [
+        "Nomi AI"
+      ]
+    },
+    {
+      "id": "kindroid",
+      "name": "Kindroid",
+      "vendor": "Kindroid",
+      "toolType": "AI companion app",
+      "risk": "Medium",
+      "dataExposure": "Personal conversations, which may include sensitive details about your life and relationships. Meant for adults; allows romantic and explicit chat.",
+      "pattern": "\\bKindroid\\b",
+      "exclude": null,
+      "domains": [
+        "kindroid.ai"
+      ]
+    },
+    {
+      "id": "sillytavern",
+      "name": "SillyTavern",
+      "vendor": "SillyTavern community",
+      "toolType": "AI companion app",
+      "risk": "Medium",
+      "dataExposure": "Role-play chats with characters, sent to whichever AI service it's connected to. Often used with uncensored models.",
+      "pattern": "\\bSillyTavern\\b",
+      "exclude": null,
+      "domains": [
+        "sillytavern.app"
+      ]
+    },
+    {
+      "id": "backyard",
+      "name": "Backyard AI",
+      "vendor": "Backyard AI",
+      "toolType": "AI companion app",
+      "risk": "Medium",
+      "dataExposure": "Personal conversations, which may include sensitive details about your life and relationships. Can run on this PC or in its cloud.",
+      "pattern": "\\bBackyard ?AI\\b|\\bFaraday\\.dev\\b",
+      "exclude": null,
+      "domains": [
+        "backyard.ai",
+        "faraday.dev"
+      ],
+      "examples": [
+        "Backyard AI"
+      ]
+    },
+    {
+      "id": "koboldcpp",
+      "name": "KoboldCpp",
+      "vendor": "KoboldAI community",
+      "toolType": "Local AI model runner",
+      "risk": "Low",
+      "dataExposure": "Prompts and files stay on your PC by default, but a local network service may be exposed to other programs.",
+      "pattern": "\\bKobold ?(Cpp|AI|\\.cpp)\\b",
+      "exclude": null,
+      "domains": []
+    },
+    {
+      "id": "textgenwebui",
+      "name": "text-generation-webui",
+      "vendor": "oobabooga",
+      "toolType": "Local AI model runner",
+      "risk": "Low",
+      "dataExposure": "Prompts and files stay on your PC by default, but a local network service may be exposed to other programs.",
+      "pattern": "\\btext-generation-webui\\b|\\boobabooga\\b",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "text-generation-webui"
+      ]
+    },
+    {
+      "id": "openwebui",
+      "name": "Open WebUI",
+      "vendor": "Open WebUI",
+      "toolType": "Local AI model runner",
+      "risk": "Low",
+      "dataExposure": "Prompts and files stay on your PC by default, but a local network service may be exposed to other programs.",
+      "pattern": "\\bOpen ?WebUI\\b|\\bopen-webui\\b",
+      "exclude": null,
+      "domains": [
+        "openwebui.com"
+      ]
+    },
+    {
+      "id": "msty",
+      "name": "Msty",
+      "vendor": "CloudStack",
+      "toolType": "Local AI model runner",
+      "risk": "Low",
+      "dataExposure": "Prompts and files stay on your PC by default, but a local network service may be exposed to other programs. It can also send chats to online AI services you connect.",
+      "pattern": "\\bMsty\\b",
+      "exclude": null,
+      "domains": [
+        "msty.app"
+      ]
+    },
+    {
+      "id": "localai",
+      "name": "LocalAI",
+      "vendor": "LocalAI",
+      "toolType": "Local AI model runner",
+      "risk": "Low",
+      "dataExposure": "Prompts and files stay on your PC by default, but a local network service may be exposed to other programs.",
+      "pattern": "\\bLocalAI\\b",
+      "exclude": null,
+      "domains": [
+        "localai.io"
+      ]
+    },
+    {
+      "id": "rytr",
+      "name": "Rytr",
+      "vendor": "Rytr",
+      "toolType": "AI writing assistant",
+      "risk": "Low",
+      "dataExposure": "Text you type in apps and websites where it is active, including emails and documents.",
+      "pattern": "\\bRytr\\b",
+      "exclude": null,
+      "domains": [
+        "rytr.me"
+      ]
+    },
+    {
+      "id": "hyperwrite",
+      "name": "HyperWrite",
+      "vendor": "OthersideAI",
+      "toolType": "AI writing assistant",
+      "risk": "Medium",
+      "dataExposure": "Text you type in apps and websites where it is active, including emails and documents.",
+      "pattern": "\\bHyperWrite\\b",
+      "exclude": null,
+      "domains": [
+        "hyperwriteai.com"
+      ]
+    },
+    {
+      "id": "novelai",
+      "name": "NovelAI",
+      "vendor": "Anlatan",
+      "toolType": "AI writing assistant",
+      "risk": "Medium",
+      "dataExposure": "Stories and prompts you write. It allows adult content.",
+      "pattern": "\\bNovel ?AI\\b",
+      "exclude": null,
+      "domains": [
+        "novelai.net"
+      ]
+    },
+    {
+      "id": "mem",
+      "name": "Mem",
+      "vendor": "Mem",
+      "toolType": "AI writing assistant",
+      "risk": "Medium",
+      "dataExposure": "All the notes you keep in it, and anything you connect, such as email or calendar.",
+      "pattern": "\\bMem\\.ai\\b|\\bMem AI\\b",
+      "exclude": null,
+      "domains": [
+        "mem.ai"
+      ],
+      "examples": [
+        "Mem AI"
+      ]
+    },
+    {
+      "id": "gamma",
+      "name": "Gamma",
+      "vendor": "Gamma",
+      "toolType": "AI writing assistant",
+      "risk": "Low",
+      "dataExposure": "Documents and notes you turn into slides, documents or websites.",
+      "pattern": "\\bGamma (AI|App)\\b|\\bgamma\\.app\\b",
+      "exclude": null,
+      "domains": [
+        "gamma.app"
+      ],
+      "examples": [
+        "Gamma App"
+      ]
+    },
+    {
+      "id": "aiprm",
+      "name": "AIPRM",
+      "vendor": "AIPRM",
+      "toolType": "AI browser sidebar",
+      "risk": "Medium",
+      "dataExposure": "Your ChatGPT and other AI chat pages while it's active, including the prompts you send.",
+      "pattern": "\\bAIPRM\\b",
+      "exclude": null,
+      "domains": [
+        "aiprm.com"
       ]
     }
   ],
@@ -1305,6 +2444,220 @@
       "component": "DirectML",
       "weight": 1,
       "whatItDoes": "speeds up AI models on your graphics card"
+    }
+  ],
+  "privacy": [
+    {
+      "id": "chatgpt",
+      "training": "OnUnlessOptOut",
+      "retention": "Chats are kept until you delete them. Deleted chats and Temporary Chats are removed within 30 days.",
+      "sharing": "Not sold. Shared with service providers that run the service.",
+      "howToOptOut": "In ChatGPT, open Settings › Data controls and turn off “Improve the model for everyone”.",
+      "optOutUrl": "https://chatgpt.com/#settings/DataControls",
+      "policyUrl": "https://openai.com/policies/privacy-policy/",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "claude",
+      "training": "OnUnlessOptOut",
+      "retention": "Up to 5 years while training is on. With it off, deleted chats are removed within 30 days.",
+      "sharing": "Not sold. Shared with service providers that run the service.",
+      "howToOptOut": "In Claude, open Settings › Privacy and turn off “Help improve Claude”.",
+      "optOutUrl": "https://claude.ai/settings/data-privacy-controls",
+      "policyUrl": "https://www.anthropic.com/legal/privacy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "gemini",
+      "training": "OnUnlessOptOut",
+      "retention": "18 months by default. Chats read by human reviewers are kept up to 3 years, even if you delete them. With activity off, chats are still kept for 72 hours.",
+      "sharing": "A sample of chats is read by human reviewers, including Google's contractors.",
+      "howToOptOut": "Open Gemini Apps Activity in your Google Account and turn off “Keep activity”.",
+      "optOutUrl": "https://myactivity.google.com/product/gemini",
+      "policyUrl": "https://support.google.com/gemini/answer/13594961",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "mscopilot",
+      "training": "OnUnlessOptOut",
+      "retention": "Kept with your Microsoft account until you delete it.",
+      "sharing": "Conversations can also be used to personalize ads unless you turn that off.",
+      "howToOptOut": "In Copilot, open your profile › Privacy and turn off “Training on conversation activity” and “Training on voice conversations”.",
+      "optOutUrl": "https://copilot.microsoft.com/",
+      "policyUrl": "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "githubcopilot",
+      "training": "OnUnlessOptOut",
+      "retention": "Prompts, suggestions and code context can be kept for training on the Free, Pro and Pro+ plans. Business and Enterprise plans are excluded.",
+      "sharing": "Can be shared with GitHub's affiliates, including Microsoft.",
+      "howToOptOut": "On GitHub, open Settings › Copilot › Features and turn off “Allow GitHub to use my data for AI model training”.",
+      "optOutUrl": "https://github.com/settings/copilot/features",
+      "policyUrl": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "perplexity",
+      "training": "OnUnlessOptOut",
+      "retention": "Kept until you delete it. If you use it without signing in, there's no way to opt out.",
+      "sharing": "Says the AI companies behind its models don't train on your searches.",
+      "howToOptOut": "In Perplexity, open Settings › Preferences and turn off “AI data retention”.",
+      "optOutUrl": "https://www.perplexity.ai/settings",
+      "policyUrl": "https://www.perplexity.ai/hub/legal/privacy-policy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "deepseek",
+      "training": "OnUnlessOptOut",
+      "retention": "No set limit is stated.",
+      "sharing": "Run by Hangzhou DeepSeek Artificial Intelligence Co., a company in China.",
+      "dataLocation": "Stored on servers in the People's Republic of China.",
+      "howToOptOut": "In DeepSeek, open Settings › Data and turn off “Improve the model for everyone”. To remove past chats, email privacy@deepseek.com.",
+      "optOutUrl": "https://chat.deepseek.com/",
+      "policyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "grok",
+      "training": "OnUnlessOptOut",
+      "retention": "Deleted chats are removed within 30 days.",
+      "sharing": "Can also train on your public posts on X.",
+      "howToOptOut": "On grok.com, open Settings › Data controls and turn off model training. On X, also turn off Settings › Privacy and safety › Grok & third-party collaborators.",
+      "optOutUrl": "https://x.com/settings/privacy_and_safety",
+      "policyUrl": "https://x.ai/legal/privacy-policy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "metaai",
+      "training": "YesNoOptOut",
+      "retention": "Kept with your Meta account.",
+      "sharing": "Since December 2025, chats are used to personalize ads and posts on Facebook, Instagram and WhatsApp (outside the EU, UK and South Korea). Meta says sensitive topics like health and religion are excluded.",
+      "howToOptOut": "There's no setting to stop it. The only way is not to use Meta AI.",
+      "policyUrl": "https://www.facebook.com/privacy/policy/",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "mistral",
+      "training": "OnUnlessOptOut",
+      "retention": "Kept until you delete it.",
+      "sharing": "Applies to Free, Pro and Student plans. Team and Enterprise plans aren't used for training.",
+      "howToOptOut": "In Le Chat, open Settings › Privacy and turn off “Allow your interactions to be used to train our models”.",
+      "optOutUrl": "https://chat.mistral.ai/",
+      "policyUrl": "https://mistral.ai/terms#privacy-policy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "characterai",
+      "training": "YesNoOptOut",
+      "retention": "Kept until you delete your account.",
+      "sharing": "Data can be shared with advertising and analytics partners. You can opt out of data sales under “Your Privacy Choices”.",
+      "howToOptOut": "Only people in the EU and UK can opt out of training.",
+      "policyUrl": "https://character.ai/privacy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "grammarly",
+      "training": "OnUnlessOptOut",
+      "retention": "Kept until you delete it.",
+      "sharing": "Says it doesn't sell your content or let outside AI companies train on it.",
+      "howToOptOut": "Open your Grammarly account's privacy settings and turn off “Product Improvement and Training”.",
+      "optOutUrl": "https://account.grammarly.com/security/privacy",
+      "policyUrl": "https://www.grammarly.com/privacy-policy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "otter",
+      "training": "OnUnlessOptOut",
+      "retention": "Kept “as long as necessary”, with no fixed limit.",
+      "sharing": "Trains on de-identified meeting audio and transcripts. A 2025 class-action lawsuit says it records people in meetings who never agreed to it.",
+      "howToOptOut": "In Otter, open Account settings › Privacy and turn off the use of your conversations for training.",
+      "optOutUrl": "https://otter.ai/",
+      "policyUrl": "https://otter.ai/privacy-policy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "fireflies",
+      "training": "No",
+      "retention": "Recordings stay in your account until you delete them.",
+      "sharing": "Says its AI vendors keep nothing after processing and can't train on your meetings.",
+      "howToOptOut": "Nothing to turn off. Delete recordings you no longer need.",
+      "policyUrl": "https://guide.fireflies.ai/articles/2154538358-policy-on-keeping-information-safe",
+      "grade": "B",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "cursor",
+      "training": "OnUnlessOptOut",
+      "retention": "With Privacy Mode off, code and prompts can be stored and used for training. With it on, AI providers keep nothing.",
+      "sharing": "Code is sent to AI providers such as OpenAI, Anthropic and Google to answer you.",
+      "howToOptOut": "In Cursor, press Ctrl+Shift+J, open General and turn on Privacy Mode.",
+      "optOutUrl": "https://cursor.com/settings",
+      "policyUrl": "https://cursor.com/privacy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "notionai",
+      "training": "No",
+      "retention": "AI providers delete your data within 30 days (immediately on Enterprise plans).",
+      "sharing": "Contracts bar its AI providers from training on your workspace.",
+      "howToOptOut": "Nothing to turn off.",
+      "policyUrl": "https://www.notion.com/help/notion-ai-security-practices",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "deepl",
+      "training": "PaidPlanOnly",
+      "retention": "Free: texts are kept for a limited time. Pro: deleted right after translating.",
+      "sharing": "Free-plan texts are used to train DeepL's AI.",
+      "howToOptOut": "Use DeepL Pro for anything private. The free version has no setting.",
+      "policyUrl": "https://www.deepl.com/privacy",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "ollama",
+      "training": "Local",
+      "retention": "Stays on your PC until you delete it.",
+      "sharing": "Nothing is sent to the developer by default. Models you download come from third parties.",
+      "howToOptOut": "Nothing to turn off. Keep it local by not connecting online models or cloud accounts.",
+      "policyUrl": "https://ollama.com/",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "lmstudio",
+      "training": "Local",
+      "retention": "Stays on your PC until you delete it.",
+      "sharing": "Nothing is sent to the developer by default. Models you download come from third parties.",
+      "howToOptOut": "Nothing to turn off. Keep it local by not connecting online models or cloud accounts.",
+      "policyUrl": "https://lmstudio.ai/",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "gpt4all",
+      "training": "Local",
+      "retention": "Stays on your PC until you delete it.",
+      "sharing": "Nothing is sent to the developer by default. Models you download come from third parties.",
+      "howToOptOut": "Nothing to turn off. Keep it local by not connecting online models or cloud accounts.",
+      "policyUrl": "https://www.nomic.ai/gpt4all",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "jan",
+      "training": "Local",
+      "retention": "Stays on your PC until you delete it.",
+      "sharing": "Nothing is sent to the developer by default. Models you download come from third parties.",
+      "howToOptOut": "Nothing to turn off. Keep it local by not connecting online models or cloud accounts.",
+      "policyUrl": "https://jan.ai/",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "id": "anythingllm",
+      "training": "Local",
+      "retention": "Stays on your PC until you delete it.",
+      "sharing": "Nothing is sent to the developer by default. Models you download come from third parties.",
+      "howToOptOut": "Nothing to turn off. Keep it local by not connecting online models or cloud accounts.",
+      "policyUrl": "https://anythingllm.com/",
+      "reviewed": "2026-11-18"
     }
   ]
 }

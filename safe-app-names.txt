@@ -90,3 +90,12 @@ Live Server
 Docker
 Remote - SSH
 Jupyter
+# Found by the weekly job in December 2026 but not AI tools (added so they can't be proposed again)
+DuckDuckGo Search & Tracker Protection
+ESET Browser Privacy & Security
+Full Page Screenshot - Screen Capture by FireShot
+Supabase
+Keploy: API Testing, Mocks & Service Virtualization
+DBCode - SQL & Database Client for Postgres, MySQL, MongoDB & more
+Bluedot Bike
+Kling Pro Audio

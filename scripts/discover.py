@@ -29,12 +29,21 @@ MODEL = "claude-haiku-5-5"
 USER_AGENT = "ShadowSweep-catalog-discovery/1.0"
 
 AI_WORDS = re.compile(r"\b(AI|GPT|LLM|LLMs|ChatGPT|Copilot|chatbot|Chatbot|Claude|Gemini|DeepSeek|Grok|Mistral|Ollama|AI-powered)\b")
+# Without Claude to review them, a description that only mentions AI in passing isn't enough: privacy, security,
+# ad-blocking and screenshot add-ons often say things like "blocks AI trackers". These need AI in the name, or a
+# description that clearly says the tool itself uses AI.
+STRONG_AI = re.compile(r"\b(AI[- ]powered|AI assistant|AI agent|AI chat|chat with AI|AI coding|AI code|ChatGPT|Copilot|"
+                       r"GPT-?\d|LLMs?|Claude|Gemini|DeepSeek|Grok|Ollama|large language model)\b", re.IGNORECASE)
+NOT_AI_NAME = re.compile(r"\b(tracker|ad ?block\w*|antivirus|anti-virus|security|privacy|password|VPN|screenshot|"
+                         r"screen capture|coupon|database|SQL)\b", re.IGNORECASE)
 
 CODING_EXPOSURE = ("Source code in the projects you open, terminal output, and anything you paste into its chat. "
                    "Some modes can run commands on your PC.")
 BROWSER_EXPOSURE = "The content of web pages you visit, and anything you select or type while it is active."
 TOOL_TYPES = ["AI coding assistant", "AI browser sidebar", "AI writing assistant", "AI chat assistant",
-              "AI meeting recorder", "AI agent", "AI screen & activity recorder", "AI companion app"]
+              "AI meeting recorder", "AI agent", "AI screen & activity recorder", "AI companion app",
+              "Uncensored AI chatbot", "AI deepfake & face-swap tool", "AI image & video generator",
+              "AI voice & voice-cloning tool", "AI voice dictation tool", "AI app builder", "Local AI model runner"]
 
 
 def http_json(url, data=None, headers=None, timeout=30):
@@ -256,6 +265,7 @@ def main():
     candidates = vscode_candidates() + firefox_candidates()
     log(f"Found {len(candidates)} popular candidates.")
 
+    reviewer = bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
     seen, fresh = set(), []
     for c in sorted(candidates, key=lambda c: -c["users"]):
         key = c["name"].lower()
@@ -265,6 +275,9 @@ def main():
         if "shadowsweep" in key:
             continue
         if not (AI_WORDS.search(c["name"]) or AI_WORDS.search(c["description"])):
+            continue
+        if not reviewer and (NOT_AI_NAME.search(c["name"]) or
+                             not (AI_WORDS.search(c["name"]) or STRONG_AI.search(c["description"]))):
             continue
         if already_known(c, signatures):
             continue
@@ -310,6 +323,9 @@ def main():
 
     lines = ["ShadowSweep found popular AI tools it doesn't recognize yet. Each one below has been checked automatically "
              "(pattern works, no false alarms on common apps, correct order).", "",
+             ("Claude reviewed this list and dropped anything that isn't really an AI tool." if reviewer else
+              "**Nobody has reviewed this list** (the ANTHROPIC_API_KEY secret isn't set). Read each row: if one isn't "
+              "an AI tool, remove it before merging and add its name to safe-app-names.txt so it isn't suggested again."), "",
              "**Merge this pull request** to publish them to every ShadowSweep user. Close it to skip them this week.", "",
              "| Tool | Where it's from | Users | Rated | What it can see |",
              "|---|---|---|---|---|"]

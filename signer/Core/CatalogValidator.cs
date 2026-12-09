@@ -10,6 +10,7 @@ namespace ShadowSweepWindows.KeyGen;
 public static class CatalogValidator
 {
     private static readonly string[] Risks = { "Info", "Low", "Medium", "High", "Critical" };
+    private static readonly string[] TrainingValues = { "Unknown", "Local", "No", "OffByDefault", "PaidPlanOnly", "OnUnlessOptOut", "YesNoOptOut" };
     private static readonly TimeSpan Timeout = TimeSpan.FromMilliseconds(250);
     private static readonly Regex DomainPattern = new(@"^[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)+$", RegexOptions.Compiled);
 
@@ -163,6 +164,41 @@ public static class CatalogValidator
                     // Engine patterns must look for specific files, not match every DLL.
                     if (rx != null && (rx.IsMatch("kernel32.dll") || rx.IsMatch("msvcp140.dll") || rx.IsMatch("setup.exe")))
                         errors.Add($"{where}: the pattern matches ordinary Windows files. Make it more specific.");
+                }
+            }
+
+            // ---- Privacy scorecards ----
+            if (root.TryGetProperty("privacy", out var privacy) && privacy.ValueKind == JsonValueKind.Array)
+            {
+                var toolIds = new HashSet<string>(sigs.Select(s => s.Id), StringComparer.OrdinalIgnoreCase);
+                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var n = 0;
+                foreach (var c in privacy.EnumerateArray())
+                {
+                    n++;
+                    var id = Str(c, "id");
+                    var where = string.IsNullOrEmpty(id) ? $"Privacy scorecard #{n}" : $"Privacy scorecard \"{id}\"";
+                    if (string.IsNullOrWhiteSpace(id)) errors.Add($"{where} has no \"id\".");
+                    else if (!seen.Add(id)) errors.Add($"{where}: there is more than one scorecard for this tool.");
+                    else if (!toolIds.Contains(id)) errors.Add($"{where}: there's no AI tool with this id in \"signatures\".");
+                    var training = Str(c, "training");
+                    if (!TrainingValues.Contains(training, StringComparer.OrdinalIgnoreCase))
+                        errors.Add($"{where}: \"training\" must be one of {string.Join(", ", TrainingValues)} (found \"{training}\").");
+                    if (string.IsNullOrWhiteSpace(Str(c, "howToOptOut"))) warnings.Add($"{where} has no \"howToOptOut\" text.");
+                    foreach (var prop in new[] { "optOutUrl", "policyUrl" })
+                    {
+                        var url = Str(c, prop);
+                        if (url.Length > 0 && !(Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps))
+                            errors.Add($"{where}: \"{prop}\" must be a full https:// address (found \"{url}\").");
+                    }
+                    if (string.Equals(training, "OnUnlessOptOut", StringComparison.OrdinalIgnoreCase) && Str(c, "optOutUrl").Length == 0)
+                        warnings.Add($"{where}: training is on by default but there's no \"optOutUrl\", so the app can't offer a \"Turn off AI training\" button.");
+                    var grade = Str(c, "grade").Trim();
+                    if (grade.Length > 0 && !"ABCDF".Contains(char.ToUpperInvariant(grade[0])))
+                        errors.Add($"{where}: \"grade\" must be A, B, C, D or F.");
+                    var reviewed = Str(c, "reviewed");
+                    if (reviewed.Length > 0 && DateTime.TryParse(reviewed, out var when) && DateTime.Today - when > TimeSpan.FromDays(365))
+                        warnings.Add($"{where} was last reviewed on {reviewed}, over a year ago. Check the policy again.");
                 }
             }
 

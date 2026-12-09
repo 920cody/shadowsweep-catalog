@@ -14,6 +14,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read   # deploy-pages looks the uploaded files up through the Actions API
 
 concurrency:
   group: pages
@@ -22,9 +23,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      ok: ${{ steps.preflight.outputs.ok }}
     steps:
       - uses: actions/checkout@v6
 
@@ -69,12 +69,30 @@ jobs:
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>ShadowSweep detection catalog</title><p>ShadowSweep detection catalog: <a href="catalog.signed.json">catalog.signed.json</a></p>' > site/index.html
           touch site/.nojekyll
 
-      # Pinned to v4: upload-pages-artifact v5 with deploy-pages v5 failed with "No artifacts named github-pages".
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: steps.preflight.outputs.ok == 'true'
         with:
           path: site
 
+  # Putting the files online is a separate job, as in GitHub's own Pages example. Run straight after the upload in
+  # the same job, GitHub sometimes can't see the uploaded files yet ("No artifacts named github-pages"), so this
+  # job also waits and tries once more if the first attempt can't find them.
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - id: deploy
-        if: steps.preflight.outputs.ok == 'true'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait before trying again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5

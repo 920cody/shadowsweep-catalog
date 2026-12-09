@@ -1,3 +1,4 @@
+# (Master copy: catalog-repo\workflows in Work. "Push catalog to GitHub.cmd" copies it here.)
 # Publishes the catalog whenever catalog.json changes on main (for example when you merge
 # a "New AI tools found" pull request). Checks it, gives it a new version number,
 # signs it with your private key, and puts it on GitHub Pages for ShadowSweep to download.
@@ -68,6 +69,7 @@ jobs:
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>ShadowSweep detection catalog</title><p>ShadowSweep detection catalog: <a href="catalog.signed.json">catalog.signed.json</a></p>' > site/index.html
           touch site/.nojekyll
 
+      # Pinned to v4: upload-pages-artifact v5 with deploy-pages v5 failed with "No artifacts named github-pages".
       - uses: actions/upload-pages-artifact@v4
         if: steps.preflight.outputs.ok == 'true'
         with:

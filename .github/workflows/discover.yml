@@ -1,6 +1,9 @@
 # Every Monday, looks for popular new AI extensions, drafts catalog entries for any that
-# ShadowSweep doesn't recognize, checks them, and opens a pull request for you to review.
-# Merging the pull request publishes the update automatically.
+# ShadowSweep doesn't recognize, and checks them (the catalog checker, the safe-app list and the order).
+# With the ANTHROPIC_API_KEY secret set, Claude also checks that each one really is an AI tool, and the
+# new tools are published straight away with nothing for you to do. If the secret isn't set, or Claude
+# couldn't be reached that week, a pull request is opened for you to review instead.
+# (Master copy: catalog-repo\workflows in Work. "Push catalog to GitHub.cmd" copies it here.)
 name: Discover new AI tools
 
 on:
@@ -11,6 +14,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   discover:
@@ -30,16 +34,18 @@ jobs:
         run: dotnet build signer -c Release -o "$RUNNER_TEMP/signer"
 
       - name: Find new AI tools
+        id: find
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SIGNER: ${{ runner.temp }}/signer/sswkeygen.dll
           REPORT: ${{ runner.temp }}/discovery-report.md
         run: python scripts/discover.py
 
-      - name: Open a pull request
+      - name: Publish, or open a pull request
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT: ${{ runner.temp }}/discovery-report.md
+          REVIEWED: ${{ steps.find.outputs.reviewed }}
         run: |
           git config user.name "ShadowSweep catalog bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -52,6 +58,18 @@ jobs:
             git add last-checked.txt
             git commit -m "Weekly check: no new AI tools" > /dev/null
             git push origin HEAD:main
+            exit 0
+          fi
+
+          if [ "$REVIEWED" = "true" ]; then
+            # Claude checked every entry and the catalog checker passed: publish without waiting for a person.
+            date -u '+%Y-%m-%d %H:%M UTC' > last-checked.txt
+            git add catalog.json last-checked.txt
+            git commit -F "$REPORT"
+            git push origin HEAD:main
+            # A push made by this job doesn't start other jobs by itself, so start publishing directly.
+            gh workflow run publish.yml --ref main
+            echo "Published the new AI tools."
             exit 0
           fi
 

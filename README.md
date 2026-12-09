@@ -4,7 +4,8 @@ This repository publishes the signed list of AI tools that ShadowSweep recognize
 
 | When | What happens | What you do |
 |---|---|---|
-| Every Monday | GitHub looks for popular new AI extensions, drafts entries, checks them, and opens a pull request titled **New AI tools found**. GitHub emails you. | Open it and read each row. Anything that isn't an AI tool (a privacy, security or screenshot add-on, a database tool) must come out before you merge: once merged, ShadowSweep reports it as an AI tool on every customer's PC. Then click **Merge pull request**, or close it to skip. |
+| Every Monday | GitHub looks for popular new AI extensions, drafts entries and checks them. **With the `ANTHROPIC_API_KEY` secret set**, Claude also checks that each one really is an AI tool, and the new tools are published by themselves. | Nothing. |
+| Every Monday, without the key (or if Claude couldn't be reached that week) | The same search, but a pull request titled **New AI tools found** is opened instead and GitHub emails you. | Read each row. Anything that isn't an AI tool (a privacy, security or screenshot add-on, a database tool) must come out before you merge. Then click **Merge pull request**, or close it to skip. |
 | When you merge | The catalog is checked, given a new version number, signed with your key, and published to GitHub Pages. | Nothing. ShadowSweep users get it within a day. |
 | Quiet weeks | The check is recorded so GitHub keeps the schedule running. | Nothing. |
 
@@ -17,7 +18,7 @@ This repository publishes the signed list of AI tools that ShadowSweep recognize
 
 ## Keeping GitHub in step with Work
 
-The master copy of these files is `C:\ShadowSweep\Work\ShadowSweepWindows\catalog-repo`. After changing anything there (catalog.json, safe-app-names.txt, this README, scripts or the checker), double-click **Push catalog to GitHub.cmd**. It checks GitHub first: if the weekly job has merged AI tools that aren't in Work yet, it stops without changing anything and saves GitHub's copy next to yours as catalog.from-github.json, so the two can be combined first. Otherwise it pushes the changes, and the catalog is checked and published automatically. (Workflow files under .github are left alone; change those on GitHub.)
+The master copy of these files is `C:\ShadowSweep\Work\ShadowSweepWindows\catalog-repo`. After changing anything there (catalog.json, safe-app-names.txt, this README, scripts or the checker), double-click **Push catalog to GitHub.cmd**. It first copies into Work any AI tools the weekly job has published on GitHub, so nothing is lost, then pushes Work's files, including the automatic jobs (their master copies are in the `workflows` folder here), and the catalog is checked and published automatically.
 
 ## Changing something by hand
 
@@ -28,7 +29,7 @@ Entries are checked from the top down and the first match wins, so put specific 
 ## Secrets (Settings › Secrets and variables › Actions)
 
 - `SSW_PRIVATE_KEY`: your signing key. Required.
-- `ANTHROPIC_API_KEY`: optional. Lets Claude write descriptions and ratings for newly found tools and drop ones that aren't really AI.
+- `ANTHROPIC_API_KEY`: optional, about a cent a month. Claude checks each newly found tool, drops ones that aren't really AI, writes its description and rating, and the weekly job then publishes by itself. Without it you review a pull request each week something is found.
 
 ## Privacy scorecards
 

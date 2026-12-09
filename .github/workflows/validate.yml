@@ -1,3 +1,4 @@
+# (Master copy: catalog-repo\workflows in Work. "Push catalog to GitHub.cmd" copies it here.)
 # Runs the catalog checks on every proposed change. A pull request can't be merged
 # safely while this shows a red X: open the run to see exactly what to fix.
 name: Check catalog

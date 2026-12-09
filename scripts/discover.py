@@ -196,15 +196,26 @@ def draft_entry(c, taken):
 
 # ---------------- Optional: Claude reviews the drafts ----------------
 
+# True only when Claude actually looked at this week's list. The workflow publishes new tools by itself only then.
+REVIEWED = False
+
+
 def review_with_claude(drafts):
+    global REVIEWED
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    if not key or not drafts:
+    if not key:
+        return drafts
+    if not drafts:
+        REVIEWED = True
         return drafts
     items = [{"id": d["id"], "name": d["name"], "source": d["_source"]["source"], "publisher": d["vendor"],
               "description": d["_source"]["description"][:400], "readsAllWebsites": d["_source"]["broad"]} for d in drafts]
     prompt = (
         "You help maintain ShadowSweep, which tells consumers which AI tools on their PC can reach their data. "
         "For each item below, decide whether it is genuinely an AI tool (it sends user content to an AI model, or runs one). "
+        "Your answer is published to every customer without a person checking it, so be strict: a privacy, security, "
+        "ad-blocking, screenshot, testing or database tool that merely mentions AI is not an AI tool, and if you are "
+        "not sure, answer false. "
         f"Reply with only a JSON array. Each element: {{\"id\": same id, \"isAiTool\": true/false, "
         f"\"toolType\": one of {json.dumps(TOOL_TYPES)}, \"risk\": one of [\"Low\",\"Medium\",\"High\",\"Critical\"], "
         "\"dataExposure\": one plain-English sentence on what data it can see, \"vendor\": the company or developer}. "
@@ -217,15 +228,16 @@ def review_with_claude(drafts):
                          timeout=120)
         text = "".join(part.get("text", "") for part in data.get("content", []))
         reviews = {r["id"]: r for r in json.loads(text[text.index("["): text.rindex("]") + 1])}
+        REVIEWED = True
     except Exception as ex:  # noqa: BLE001 - any failure falls back to the defaults
-        log(f"Claude review skipped ({ex}); using default descriptions.")
+        log(f"Claude review failed ({ex}); a pull request will be opened for you to check instead.")
         return drafts
 
     kept = []
     for d in drafts:
         r = reviews.get(d["id"])
         if r is None:
-            kept.append(d)
+            log(f"Dropped (Claude didn't rate it): {d['name']}")
             continue
         if not r.get("isAiTool", True):
             log(f"Dropped (not an AI tool): {d['name']}")
@@ -341,6 +353,10 @@ def main():
     with open(report, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     log(f"Added {len(accepted)} new AI tools.")
+    # Tells the workflow whether it may publish without a person checking.
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"reviewed={'true' if REVIEWED else 'false'}\n")
 
 
 if __name__ == "__main__":

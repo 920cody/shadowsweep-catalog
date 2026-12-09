@@ -68,11 +68,11 @@ jobs:
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>ShadowSweep detection catalog</title><p>ShadowSweep detection catalog: <a href="catalog.signed.json">catalog.signed.json</a></p>' > site/index.html
           touch site/.nojekyll
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v4
         if: steps.preflight.outputs.ok == 'true'
         with:
           path: site
 
       - id: deploy
         if: steps.preflight.outputs.ok == 'true'
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

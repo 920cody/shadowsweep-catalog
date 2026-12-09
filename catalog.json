@@ -4,6 +4,132 @@
   "notes": "Edit this file and commit. The Publish workflow validates, versions, signs and publishes it automatically.",
   "signatures": [
     {
+      "id": "codebuddy-ai-coding-assistant-with-multi",
+      "name": "Codebuddy — AI Coding Assistant with Multi-File Diffs",
+      "vendor": "Codebuddy AI Inc.",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^CodebuddyAI\\.codebuddy\\-ai$|(?<!\\w)Codebuddy\\ —\\ AI\\ Coding\\ Assistant\\ with\\ Multi\\-File\\ Diffs(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Codebuddy — AI Coding Assistant with Multi-File Diffs"
+      ]
+    },
+    {
+      "id": "package-tracking-tab-custom-web-search",
+      "name": "Package Tracking Tab & Custom Web Search",
+      "vendor": "PackageTrackingTab",
+      "toolType": "AI browser sidebar",
+      "risk": "Medium",
+      "dataExposure": "The content of web pages you visit, and anything you select or type while it is active.",
+      "pattern": "(?<!\\w)Package\\ Tracking\\ Tab\\ \\&\\ Custom\\ Web\\ Search(?!\\w)|^Package_Tracking_Tab___Custom_Web_Search_JVVfIFSBVe@packagetrackingtab\\.com$",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Package Tracking Tab & Custom Web Search"
+      ]
+    },
+    {
+      "id": "abap-remote-filesystem",
+      "name": "ABAP remote filesystem",
+      "vendor": "Marcello Urbani",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^murbani\\.vscode\\-abap\\-remote\\-fs$|(?<!\\w)ABAP\\ remote\\ filesystem(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "ABAP remote filesystem"
+      ]
+    },
+    {
+      "id": "appmap",
+      "name": "AppMap",
+      "vendor": "AppMap",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^appland\\.appmap$|(?<!\\w)AppMap(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "AppMap"
+      ]
+    },
+    {
+      "id": "kombai-your-ai-design-engineer",
+      "name": "Kombai - Your AI design engineer",
+      "vendor": "Kombai",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^Kombai\\.kombai$|(?<!\\w)Kombai\\ \\-\\ Your\\ AI\\ design\\ engineer(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Kombai - Your AI design engineer"
+      ]
+    },
+    {
+      "id": "refact-open-source-ai-agent-code-generat",
+      "name": "Refact – Open-Source AI Agent, Code Generator & Chat for JavaScript, Python, Typ",
+      "vendor": "smallcloud",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^smallcloud\\.codify$|(?<!\\w)Refact\\ –\\ Open\\-Source\\ AI\\ Agent,\\ Code\\ Generator\\ \\&\\ Chat\\ for\\ JavaScript,\\ Python,\\ TypeScript,\\ Java,\\ PHP,\\ Go,\\ and\\ more\\.(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Refact – Open-Source AI Agent, Code Generator & Chat for JavaScript, Python, TypeScript, Java, PHP, Go, and more."
+      ]
+    },
+    {
+      "id": "disconnect",
+      "name": "Disconnect",
+      "vendor": "Disconnect",
+      "toolType": "AI browser sidebar",
+      "risk": "Medium",
+      "dataExposure": "The content of web pages you visit, and anything you select or type while it is active.",
+      "pattern": "(?<!\\w)Disconnect(?!\\w)|^2\\.0@disconnect\\.me$",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Disconnect"
+      ]
+    },
+    {
+      "id": "mplab-ai-coding-assistant",
+      "name": "MPLAB AI Coding Assistant",
+      "vendor": "Microchip Technology",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^Microchip\\.mplab\\-ai\\-coding\\-assistant$|(?<!\\w)MPLAB\\ AI\\ Coding\\ Assistant(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "MPLAB AI Coding Assistant"
+      ]
+    },
+    {
+      "id": "multi-nightly-frontier-ai-coding-agent",
+      "name": "Multi (Nightly) – Frontier AI Coding Agent",
+      "vendor": "multi",
+      "toolType": "AI coding assistant",
+      "risk": "Medium",
+      "dataExposure": "Source code in the projects you open, terminal output, and anything you paste into its chat. Some modes can run commands on your PC.",
+      "pattern": "^Multi\\.multi\\-nightly$|(?<!\\w)Multi\\ \\(Nightly\\)\\ –\\ Frontier\\ AI\\ Coding\\ Agent(?!\\w)",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Multi (Nightly) – Frontier AI Coding Agent"
+      ]
+    },
+    {
       "id": "rewind",
       "name": "Rewind",
       "vendor": "Rewind AI",

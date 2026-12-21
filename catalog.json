@@ -4,6 +4,34 @@
   "notes": "Edit this file and commit. The Publish workflow validates, versions, signs and publishes it automatically.",
   "signatures": [
     {
+      "id": "wikiwand-wikipedia-modernized",
+      "name": "Wikiwand - Wikipedia Modernized",
+      "vendor": "Wikiwand",
+      "toolType": "AI chat assistant",
+      "risk": "Medium",
+      "dataExposure": "It can see the Wikipedia pages you open and the questions you ask its built-in AI features, which are sent to an AI model.",
+      "pattern": "(?<!\\w)Wikiwand\\ \\-\\ Wikipedia\\ Modernized(?!\\w)|^jid1\\-D7momAzRw417Ag@jetpack$",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Wikiwand - Wikipedia Modernized"
+      ]
+    },
+    {
+      "id": "trancy-dual-subtitles-ai-translator",
+      "name": "Trancy - Dual Subtitles & AI Translator",
+      "vendor": "Trancy",
+      "toolType": "AI writing assistant",
+      "risk": "High",
+      "dataExposure": "Can read the text of every website you use it on, including the text it translates, and sends that text to an AI translation service.",
+      "pattern": "(?<!\\w)Trancy\\ \\-\\ Dual\\ Subtitles\\ \\&\\ AI\\ Translator(?!\\w)|^\\{29f42579\\-9618\\-4dc7\\-8647\\-eaad7cd3343e\\}$",
+      "exclude": null,
+      "domains": [],
+      "examples": [
+        "Trancy - Dual Subtitles & AI Translator"
+      ]
+    },
+    {
       "id": "package-tracking-tab-custom-web-search",
       "name": "Package Tracking Tab & Custom Web Search",
       "vendor": "PackageTrackingTab",
